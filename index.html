@@ -26,6 +26,28 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2636870050713309" crossorigin="anonymous"></script>
 <meta name="description" content="Maroc First, journal numérique trilingue français, anglais et arabe.">
 <title>Maroc First | Journal numérique</title>
+<link rel="canonical" href="https://tarikdigital1963.github.io/Maroc-first/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_MA">
+<meta property="og:site_name" content="Maroc First">
+<meta property="og:title" content="Maroc First | Journal numérique du Maroc et du monde">
+<meta property="og:description" content="Maroc First : actualités du Maroc et du monde, économie, société, sport, culture et inclusion. Journal numérique trilingue.">
+<meta property="og:url" content="https://tarikdigital1963.github.io/Maroc-first/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Maroc First | Journal numérique">
+<meta name="twitter:description" content="Actualités du Maroc et du monde, économie, société, sport, culture et inclusion.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "Maroc First",
+  "url": "https://tarikdigital1963.github.io/Maroc-first/",
+  "inLanguage": ["fr", "ar", "en"],
+  "description": "Journal numérique trilingue consacré à l’actualité du Maroc et du monde."
+}
+</script>
+
 <style>
 :root{color-scheme:dark;--bg:#10151d;--panel:#182230;--text:#f4f7fb;--muted:#c1ccda;--gold:#f0c65b;--line:#39485c}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font:18px/1.65 Arial,Helvetica,sans-serif}
@@ -145,11 +167,33 @@ body.menu-open{overflow:hidden}
 <link rel="icon" type="image/svg+xml" href="icons/maroc-first.svg">
 <style>
 #mf-install-button{position:fixed;top:14px;right:14px;z-index:1003;display:flex;align-items:center;justify-content:center;width:62px;height:62px;padding:0;border:3px solid #fff;border-radius:50%;background:#087b4b;color:#fff;font-size:28px;font-weight:900;box-shadow:0 3px 16px #000b;cursor:pointer}
-#mf-install-button[hidden]{display:flex}
+#mf-install-button[hidden]{display:none!important}
 @media(max-width:520px){#mf-install-button{top:12px;right:12px;width:58px;height:58px;font-size:26px}}
+</style>
+
+<style id="mf-desktop-responsive-fix">
+.mf-skip-link{position:absolute;left:12px;top:-60px;z-index:2000;padding:10px 14px;background:#ffe08a;color:#10151d;border-radius:8px;font-weight:800}
+.mf-skip-link:focus{top:12px}
+.mf-desktop-nav{display:none}
+@media(min-width:900px){
+  header{padding:24px 20px 18px}
+  .mf-desktop-nav{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:9px;margin:22px auto 0;max-width:1240px}
+  .mf-desktop-nav a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:9px 13px;border:1px solid #52647b;border-radius:10px;background:#182230;color:#ffe08a;text-decoration:none;font-weight:800;white-space:nowrap}
+  .mf-desktop-nav a:hover,.mf-desktop-nav a:focus{background:#2a4058;border-color:#f0c65b;color:#fff}
+  .menu-toggle{top:16px;left:16px;width:auto;height:46px;min-width:46px;padding:0 13px;border-radius:12px;font-size:16px}
+  .menu-toggle::after{content:" Rubriques"}
+  .brand{padding-left:72px;padding-right:72px}
+  main.wrap{width:min(1240px,94%)}
+  .mf-portal-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .mf-poster-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media(min-width:1400px){main.wrap{width:min(1320px,94%)}}
+@media(max-width:899px){.mf-desktop-nav{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
+<a class="mf-skip-link" href="#accueil">Aller au contenu principal</a>
 <button type="button" id="mf-install-button" aria-label="Installer Maroc First">📲 Installer Maroc First</button>
 <!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PMWR6S2R"
@@ -198,7 +242,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <header><div class="wrap">
 <div class="brand"><div><h1>MAROC FIRST</h1><div class="arabic-brand" lang="ar" dir="rtl">المغرب أولاً</div><p class="tag" data-fr="Le journal numérique trilingue · Actualité, société et analyses" data-en="The trilingual digital newspaper · News, society and analysis" data-ar="الجريدة الرقمية بثلاث لغات · أخبار ومجتمع وتحليلات">Le journal numérique bilingue · Actualité, société et analyses</p></div><div class="language-switch" aria-label="Language"><button class="lang-choice" data-lang="fr" type="button">Français</button><button class="lang-choice" data-lang="en" type="button">English</button><button class="lang-choice" data-lang="ar" type="button">العربية</button></div></div>
 
-</div></header>
+</div>
+<nav class="mf-desktop-nav" aria-label="Navigation principale ordinateur">
+<a href="index.html">🏠 Accueil</a><a href="actualites.html">📰 Actualités</a><a href="maroc.html">🇲🇦 Maroc</a><a href="international.html">🌍 Monde</a><a href="economie.html">💰 Économie</a><a href="sport.html">⚽ Sport</a><a href="culture.html">🎭 Culture</a><a href="emploi.html">💼 Emploi</a><a href="handicap-maroc.html">♿ Inclusion</a><a href="cinema.html">🎬 Cinéma</a>
+</nav>
+</header>
 
 
 
