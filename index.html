@@ -148,6 +148,25 @@ body.menu-open{overflow:hidden}
 @media(prefers-reduced-motion:reduce){.mf-news-track{animation:none;flex-wrap:wrap;width:100%;min-width:0;white-space:normal}.mf-news-window{overflow-x:auto}.mf-news-track a{white-space:normal}}
 @media(max-width:520px){.mf-live-market{padding:12px}.mf-tape-block{padding:9px}.mf-market-widget{min-height:58px}}
 
+
+/* Dossier social : retraites et dignité */
+.mf-retirees{border:2px solid #b98b3d;background:linear-gradient(145deg,#1d2b3a,#111923);margin:22px 0;padding:clamp(16px,3vw,28px)}
+.mf-retirees .mf-retirees-kicker{color:#f0c65b;font-weight:900;letter-spacing:.08em;text-transform:uppercase}
+.mf-retirees h2{font-size:clamp(1.7rem,5vw,2.7rem);line-height:1.15;color:#ffe08a}
+.mf-retirees .mf-retirees-lead{font-size:1.12rem;color:#fff;font-weight:700}
+.mf-retirees-wheel{position:relative;width:min(88vw,460px);aspect-ratio:1;margin:24px auto;border-radius:50%;border:2px solid #b98b3d;background:radial-gradient(circle,#29394b 0 24%,#0b1119 25% 55%,#b98b3d 56% 57%,#101923 58%);box-shadow:0 10px 35px #0009;overflow:hidden}
+.mf-retirees-wheel-track{position:absolute;inset:0;animation:mf-retirees-spin 32s linear infinite}
+.mf-retirees-wheel-track img{position:absolute;width:39%;height:39%;object-fit:cover;border:4px solid #f0c65b;border-radius:50%;box-shadow:0 4px 18px #000b}
+.mf-retirees-wheel-track img:nth-child(1){top:2%;left:30.5%}
+.mf-retirees-wheel-track img:nth-child(2){top:30.5%;right:2%}
+.mf-retirees-wheel-track img:nth-child(3){bottom:2%;left:30.5%}
+.mf-retirees-wheel-track img:nth-child(4){top:30.5%;left:2%}
+.mf-retirees-wheel-center{position:absolute;inset:36%;display:grid;place-items:center;text-align:center;border:2px solid #f0c65b;border-radius:50%;background:#101923;color:#ffe08a;font-weight:900;font-size:clamp(.78rem,2.5vw,1.05rem);padding:8px;z-index:2}
+.mf-retirees-photo-credit{text-align:center;color:var(--muted);font-size:.82rem}
+.mf-retirees h3{color:#ffe08a;margin:22px 0 8px}
+.mf-retirees .mf-retirees-demand{padding:16px;border-left:5px solid #f0c65b;background:#101923;font-weight:700}
+@keyframes mf-retirees-spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.mf-retirees-wheel-track{animation:none}}
 </style>
 
 <style id="cinema-feature-gallery-style">
@@ -291,15 +310,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </section>
 
 
-<section id="survivalisme" class="card" aria-labelledby="survivalisme-title" style="border:2px solid #8e1728;background:linear-gradient(135deg,#35121c,#1a0c12)">
- <p class="eyebrow" style="color:#ffb8c2">🎒 NOUVELLE RUBRIQUE · PRÉPARATION 72 H</p>
- <h2 id="survivalisme-title">Survivalisme pratique : se préparer sans paniquer</h2>
- <p>Une rubrique d’information sur le sac d’urgence de 72 heures, la préparation du domicile, les coupures d’eau et d’électricité et les gestes utiles pour protéger son foyer.</p>
- <div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/gcl0iRrGLgE?rel=0" title="Kit d’urgence : sac d’évacuation 72 heures, vidéo en français" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
- <p class="small-note">Vidéo francophone de présentation d’un sac d’évacuation 72 h. Adaptez toute préparation à votre foyer et aux recommandations des autorités locales.</p>
- <p><a class="button" style="background:#8e1728;color:#fff;border:1px solid #c46a78" href="https://www.youtube.com/@Pr%C3%AAt72h" target="_blank" rel="noopener noreferrer">▶ Ouvrir la chaîne française Prêt 72h</a> <a class="button secondary" href="survivalisme.html">Voir toute la rubrique Survivalisme ↗</a></p>
 
-</section>
 <section id="handicap" class="card" aria-labelledby="handicap-title">
 <p class="eyebrow" data-fr="Dossier spécial · Société" data-en="Special feature · Society" data-ar="ملف خاص · المجتمع">Dossier spécial · Société</p>
 <h2 id="handicap-title" data-fr="Handicap et inclusion : le droit à une vie autonome" data-en="Disability and inclusion: the right to an independent life" data-ar="الإعاقة والإدماج: الحق في حياة مستقلة">Handicap et inclusion : le droit à une vie autonome</h2>
@@ -315,6 +326,41 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <button type="button" class="secondary" id="mf-slide-next" aria-label="Image suivante">❯</button>
  </div>
 </div>
+<div class="card mf-retirees" id="retraites-maroc" aria-labelledby="mf-retirees-title">
+ <p class="mf-retirees-kicker">🇲🇦 Dossier social · Maroc First</p>
+ <h2 id="mf-retirees-title">Retraités marocains : après une vie de travail, le combat pour vivre dignement</h2>
+ <p class="mf-retirees-lead">Ils ont consacré des décennies au service de leurs familles, de leurs administrations et du pays. La retraite devrait leur apporter la sécurité. Pour beaucoup, elle devient une nouvelle épreuve face au coût de la vie.</p>
+ <div class="mf-retirees-wheel" role="img" aria-label="Galerie circulaire de quatre photographies illustrant la vie quotidienne de personnes âgées au Maroc">
+  <div class="mf-retirees-wheel-track" aria-hidden="true">
+   <img src="https://lopinion.ma/media/uploads/1779292329623-thumbnail.jpg" alt="" loading="lazy">
+   <img src="https://lakome2.com/content/uploads/2020/10/109492_ramag.jpg" alt="" loading="lazy">
+   <img src="https://cdn.snrtnews.com/sites/default/files/2020-10/vieux.jpeg" alt="" loading="lazy">
+   <img src="https://www.alaraby.co.uk/sites/default/files/2026-01/62.jpg" alt="" loading="lazy">
+  </div>
+  <div class="mf-retirees-wheel-center">DIGNITÉ<br>ET RETRAITE</div>
+ </div>
+ <p class="mf-retirees-photo-credit">Photographies éditoriales : <a href="https://www.lopinion.ma/fr/actu-maroc/au-maroc-les-femmes-vieillissent-sans-retraite_a81396" target="_blank" rel="noopener noreferrer">L’Opinion</a> · <a href="https://lakome2.com/economie/202485/" target="_blank" rel="noopener noreferrer">Lakome</a> · <a href="https://snrtnews.com/article/138434" target="_blank" rel="noopener noreferrer">SNRT News</a> · <a href="https://www.alaraby.co.uk/society/الشيخوخة-في-المغرب-واقع-ديمغرافي-ضاغط" target="_blank" rel="noopener noreferrer">Al-Araby</a>. Images affichées à titre d’illustration, avec renvoi vers leurs publications d’origine.</p>
+ <h3>Une pension qui ne suit pas toujours la vie réelle</h3>
+ <p>Le prix des produits alimentaires, du logement, de l’énergie et des soins pèse lourdement sur les budgets. Lorsqu'une pension reste inchangée ou progresse moins vite que les dépenses essentielles, le retraité perd peu à peu son pouvoir d'achat. Il doit alors arbitrer entre se nourrir correctement, se soigner, aider ses proches ou payer ses factures.</p>
+ <p>Cette difficulté est particulièrement préoccupante pour les personnes qui ne disposent d’aucune autre ressource. Une carrière complète ne devrait pas se terminer par l’obligation de compter chaque dirham pour satisfaire les besoins les plus élémentaires.</p>
+ <h3>Des retenues et des calculs qui méritent des explications claires</h3>
+ <p>Au moment du départ à la retraite, certains agents constatent un écart important entre leur dernier salaire et la pension effectivement versée. Les règles de calcul, les cotisations, les plafonds et les retenues varient selon le régime et la situation individuelle. Les retraités doivent pouvoir obtenir un décompte compréhensible, détaillant chaque montant et chaque prélèvement. Il serait injuste de généraliser un pourcentage sans examiner les régimes concernés.</p>
+ <h3>Le débat public doit partir du quotidien des retraités</h3>
+ <p>Les annonces générales sur les réformes ne suffisent pas si elles ne répondent pas aux questions concrètes : quel revenu reste-t-il après les charges ? La pension permet-elle de se loger, de se nourrir et d’accéder aux soins ? Les retraités et leurs représentants sont-ils réellement entendus lorsqu’ils exposent leurs difficultés ?</p>
+ <p>Maroc First estime que cette question mérite un dialogue public régulier, transparent et documenté entre les pouvoirs publics, les caisses de retraite, les syndicats et les associations de retraités. Il ne s’agit pas d’opposer les générations, mais de reconnaître la contribution de celles et ceux qui ont travaillé toute leur vie.</p>
+ <div class="mf-retirees-demand">Nos demandes de débat : une évaluation publique du pouvoir d’achat des pensions, un mécanisme de revalorisation tenant compte du coût de la vie, une explication détaillée des retenues et des calculs, ainsi qu’une écoute réelle des organisations de retraités.</div>
+ <p><strong>La retraite n’est pas une faveur. C’est un droit acquis par le travail et les cotisations. La dignité ne devrait pas prendre fin le jour où l’on quitte son poste.</strong></p>
+ <p class="byline">Tribune sociale · Rédaction Maroc First · 2 décembre 2026</p>
+</div>
+<section id="survivalisme" class="card" aria-labelledby="survivalisme-title" style="border:2px solid #8e1728;background:linear-gradient(135deg,#35121c,#1a0c12)">
+ <p class="eyebrow" style="color:#ffb8c2">🎒 NOUVELLE RUBRIQUE · PRÉPARATION 72 H</p>
+ <h2 id="survivalisme-title">Survivalisme pratique : se préparer sans paniquer</h2>
+ <p>Une rubrique d’information sur le sac d’urgence de 72 heures, la préparation du domicile, les coupures d’eau et d’électricité et les gestes utiles pour protéger son foyer.</p>
+ <div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/gcl0iRrGLgE?rel=0" title="Kit d’urgence : sac d’évacuation 72 heures, vidéo en français" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+ <p class="small-note">Vidéo francophone de présentation d’un sac d’évacuation 72 h. Adaptez toute préparation à votre foyer et aux recommandations des autorités locales.</p>
+ <p><a class="button" style="background:#8e1728;color:#fff;border:1px solid #c46a78" href="https://www.youtube.com/@Pr%C3%AAt72h" target="_blank" rel="noopener noreferrer">▶ Ouvrir la chaîne française Prêt 72h</a> <a class="button secondary" href="survivalisme.html">Voir toute la rubrique Survivalisme ↗</a></p>
+
+</section>
 <p><a class="button" href="inclusion.html" data-fr="Lire l’article en français" data-en="Read in French" data-ar="قراءة المقال بالفرنسية">Lire l’article en français</a> <a class="button" href="inclusion-ar.html" lang="ar" dir="rtl">اقرأ بالعربية</a></p>
 <p class="small-note">Photo : David290 / Wikimedia Commons · CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:A_wheelchair_beside_a_desk.jpg">Crédit et licence</a>.</p>
 
