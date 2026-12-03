@@ -22,15 +22,67 @@
   const pageLang = (document.documentElement.lang || 'fr').toLowerCase();
   const voiceLang = pageLang.startsWith('ar') ? 'ar-MA' : pageLang.startsWith('en') ? 'en-US' : 'fr-FR';
   let recognition = null;
+  let speechRun = 0;
+  function speechAvailable() {
+    return ('speechSynthesis' in window) && typeof window.SpeechSynthesisUtterance === 'function';
+  }
+  function splitForSpeech(text, limit) {
+    const words = text.split(/\\s+/);
+    const chunks = [];
+    let current = '';
+    words.forEach(word => {
+      if ((current + ' ' + word).trim().length > limit && current) {
+        chunks.push(current.trim());
+        current = word;
+      } else {
+        current += (current ? ' ' : '') + word;
+      }
+    });
+    if (current.trim()) chunks.push(current.trim());
+    return chunks;
+  }
+  function speakText(text, readingPage) {
+    if (!speechAvailable()) {
+      status.textContent = 'La synthèse vocale n’est pas disponible dans ce navigateur. Ouvrez le site dans Google Chrome et vérifiez le volume du téléphone.';
+      return;
+    }
+    const chunks = splitForSpeech(text, readingPage ? 180 : 220);
+    if (!chunks.length) {
+      status.textContent = 'Aucun texte à lire.';
+      return;
+    }
+    const run = ++speechRun;
+    window.speechSynthesis.cancel();
+    let index = 0;
+    function speakNext() {
+      if (run !== speechRun || index >= chunks.length) {
+        if (run === speechRun) status.textContent = readingPage ? 'Lecture terminée.' : status.textContent;
+        return;
+      }
+      const utterance = new window.SpeechSynthesisUtterance(chunks[index++]);
+      utterance.lang = voiceLang;
+      utterance.rate = readingPage ? 0.88 : 0.94;
+      const voices = window.speechSynthesis.getVoices();
+      const wanted = voiceLang.split('-')[0];
+      const voice = voices.find(item => item.lang && item.lang.toLowerCase().startsWith(wanted));
+      if (voice) utterance.voice = voice;
+      utterance.onend = speakNext;
+      utterance.onerror = event => {
+        if (run !== speechRun) return;
+        status.textContent = 'La lecture vocale a échoué (' + (event.error || 'erreur inconnue') + '). Vérifiez le volume et le moteur de synthèse vocale Android.';
+      };
+      window.speechSynthesis.speak(utterance);
+    }
+    if (readingPage) status.textContent = 'Lecture en cours…';
+    speakNext();
+  }
   function say(message) {
     status.textContent = message;
-    if (!('speechSynthesis' in window)) return;
-    window.speechSynthesis.cancel();
-    const utterance = new SpeechSynthesisUtterance(message); utterance.lang = voiceLang; utterance.rate = 0.94;
-    window.speechSynthesis.speak(utterance);
+    speakText(message, false);
   }
   function stopSpeaking() {
-    if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    speechRun++;
+    if (speechAvailable()) window.speechSynthesis.cancel();
     if (recognition) { try { recognition.stop(); } catch (_) {} }
     status.textContent = 'Lecture arrêtée.';
   }
@@ -38,17 +90,15 @@
     const main = document.querySelector('main') || document.body;
     const clone = main.cloneNode(true);
     clone.querySelectorAll('script,style,button,nav,form,iframe').forEach(el => el.remove());
-    return (clone.innerText || clone.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 7000);
+    return (clone.innerText || clone.textContent || '').replace(/\\s+/g, ' ').trim().slice(0, 7000);
   }
   function readPage() {
     const content = pageText();
-    if (!content) { say('Je ne trouve pas de texte à lire sur cette page.'); return; }
-    if (!('speechSynthesis' in window)) { status.textContent = 'La lecture vocale n’est pas prise en charge par ce navigateur.'; return; }
-    status.textContent = 'Lecture de la page en cours…'; window.speechSynthesis.cancel();
-    const utterance = new SpeechSynthesisUtterance(content); utterance.lang = voiceLang; utterance.rate = 0.92;
-    utterance.onend = () => { status.textContent = 'Lecture terminée.'; };
-    utterance.onerror = () => { status.textContent = 'La lecture vocale a rencontré un problème.'; };
-    window.speechSynthesis.speak(utterance);
+    if (!content) {
+      status.textContent = 'Je ne trouve pas de texte à lire sur cette page.';
+      return;
+    }
+    speakText(content, true);
   }
   function findSectionLink(command) {
     const links = Array.from(document.querySelectorAll('a[href]'));
