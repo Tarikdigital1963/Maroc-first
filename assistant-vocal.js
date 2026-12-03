@@ -78,7 +78,7 @@
     <div id="mf-voice-status" aria-live="polite"></div>
     <div id="mf-voice-answer" aria-live="polite"></div>
     <button id="mf-voice-speak" class="secondary" type="button">🔊 Lire la réponse</button>
-    <p><small>Version gratuite de démonstration. Le son n'est pas enregistré ni envoyé à un serveur. Les réponses sont limitées aux informations générales du journal.</small></p>
+    <p><small>Version gratuite de démonstration. Le module ne conserve pas d'enregistrement. Selon le navigateur, la reconnaissance vocale peut être traitée par un service du navigateur. Les réponses sont limitées aux informations générales du journal.</small></p>
   `;
   document.body.append(launch, panel);
 
