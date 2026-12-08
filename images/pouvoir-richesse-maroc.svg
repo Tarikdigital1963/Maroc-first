@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+<title id="title">الثروة والعدالة وتكافؤ الفرص في المغرب</title>
+<desc id="desc">ميزان رمزي بين الثروة الاقتصادية والمواطنين المغاربة أمام أفق حضري مغربي.</desc>
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#07182c"/><stop offset=".58" stop-color="#26384d"/><stop offset="1" stop-color="#d18b48"/></linearGradient>
+ <linearGradient id="gold" x2="0" y2="1"><stop stop-color="#fff0a6"/><stop offset=".48" stop-color="#d99a2b"/><stop offset="1" stop-color="#805018"/></linearGradient>
+ <linearGradient id="red" x2="0" y2="1"><stop stop-color="#d62e43"/><stop offset="1" stop-color="#741526"/></linearGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="14"/></filter>
+</defs>
+<rect width="1600" height="900" fill="url(#sky)"/>
+<circle cx="780" cy="440" r="240" fill="#f5bd63" opacity=".12" filter="url(#glow)"/>
+<path d="M0 620 L100 570 180 600 250 510 330 570 410 490 500 570 590 520 680 600 780 520 870 590 960 510 1050 590 1140 500 1230 580 1320 510 1420 580 1500 520 1600 580V900H0Z" fill="#101e2e"/>
+<g fill="#1c3045" stroke="#7890a4" stroke-opacity=".3">
+ <path d="M80 600V280h100v320zM210 600V350h90v250zM320 600V210h120v390zM470 600V310h80v290zM1080 600V300h100v300zM1200 600V230h120v370zM1350 600V340h90v260zM1470 600V270h75v330z"/>
+</g>
+<g fill="#f4c86c" opacity=".65">
+ <path d="M110 310h12v18h-12zm30 0h12v18h-12zm0 50h12v18h-12zm210-110h14v20h-14zm38 0h14v20h-14zm-38 55h14v20h-14zm790 25h14v20h-14zm38 0h14v20h-14zm120-60h14v20h-14zm38 0h14v20h-14z"/>
+</g>
+<!-- Moroccan skyline landmark -->
+<g fill="#e6c28a" opacity=".9"><path d="M720 610h120V420h-120zM748 420v-90h64v90zM768 330v-100h24v100zM778 230h5v-32h-5z"/><path d="M700 610h160l-20-28H720z"/></g>
+<!-- Balance scale -->
+<g stroke="url(#gold)" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M800 180V690" stroke-width="28"/>
+ <path d="M800 205L360 300M800 205l440 95" stroke-width="22" fill="none"/>
+ <path d="M360 300L250 520M360 300l110 220M1240 300l-110 220M1240 300l110 220" stroke-width="8" fill="none"/>
+ <path d="M230 520Q360 620 490 520Z" fill="#9a651f" stroke-width="10"/>
+ <path d="M1110 520Q1240 620 1370 520Z" fill="#9a651f" stroke-width="10"/>
+ <path d="M690 700H910L960 760H640Z" fill="#805018" stroke-width="12"/>
+ <circle cx="800" cy="205" r="34" fill="url(#gold)" stroke-width="10"/>
+</g>
+<!-- wealth pan -->
+<g fill="url(#gold)" stroke="#ffe39a" stroke-width="5">
+ <ellipse cx="360" cy="510" rx="80" ry="25"/><path d="M280 510v-70q80-30 160 0v70" />
+ <ellipse cx="360" cy="440" rx="80" ry="25"/>
+ <ellipse cx="360" cy="410" rx="56" ry="18"/><path d="M304 410v-58q56-22 112 0v58"/><ellipse cx="360" cy="352" rx="56" ry="18"/>
+ <circle cx="360" cy="330" r="60"/>
+</g>
+<path d="M360 294l12 25 27 4-20 19 5 27-24-13-24 13 5-27-20-19 27-4z" fill="#176b46"/>
+<!-- citizens pan -->
+<g>
+ <path d="M1150 470q-35-80 0-125 35-25 70 0 35 45 0 125z" fill="#d4a078"/>
+ <path d="M1140 460h90l25 70h-140z" fill="#d8e0e8"/>
+ <circle cx="1240" cy="350" r="34" fill="#9c674b"/><path d="M1200 400h80l25 130h-130z" fill="#a82b3c"/>
+ <circle cx="1320" cy="360" r="32" fill="#c18b68"/><path d="M1285 410h70l25 120h-120z" fill="#284b68"/>
+ <circle cx="1080" cy="365" r="30" fill="#8d5e43"/><path d="M1045 410h70l20 120h-110z" fill="#d69a35"/>
+ <circle cx="1160" cy="320" r="22" fill="#f0d4bd" opacity=".0"/>
+</g>
+<!-- foreground Moroccan flag -->
+<path d="M0 780H1600V900H0Z" fill="url(#red)"/>
+<path d="M800 795l18 38 42 5-31 28 8 42-37-21-37 21 8-42-31-28 42-5z" fill="none" stroke="#08733e" stroke-width="9"/>
+<g fill="#fff" font-family="Arial,Tahoma,sans-serif" text-anchor="middle">
+ <text x="800" y="105" font-size="42" font-weight="700" letter-spacing="3">المغرب · الثروة · تكافؤ الفرص</text>
+ <text x="800" y="855" font-size="25" opacity=".9">سؤال عن الشفافية والعدالة الاقتصادية، لا اتهام لأشخاص أو عائلات</text>
+</g>
+</svg>
