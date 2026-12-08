@@ -1,9 +1,11 @@
-const CACHE_NAME = "maroc-first-v3";
+const CACHE_NAME = "maroc-first-v4";
 const CORE_FILES = [
   "/Maroc-first/",
   "/Maroc-first/index.html",
   "/Maroc-first/manifest.webmanifest",
-  "/Maroc-first/icons/maroc-first.svg"
+  "/Maroc-first/icons/maroc-first.svg",
+  "/Maroc-first/qui-partage-richesse-maroc.html",
+  "/Maroc-first/images/pouvoir-richesse-maroc.jpg"
 ];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(CORE_FILES)).then(() => self.skipWaiting()));
