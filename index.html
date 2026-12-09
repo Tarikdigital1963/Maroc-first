@@ -833,6 +833,7 @@ setInterval(loadWeather,15*60*1000);
     const h=document.createElement('h3'),a=document.createElement('a');a.href=item.url;a.target='_blank';a.rel='noopener noreferrer';a.textContent=item.title;h.append(a);card.append(h);
     if(item.summary){const p=document.createElement('p');p.textContent=item.summary;card.append(p);}
     const meta=document.createElement('p');meta.className='byline';meta.textContent=[item.source,item.published?new Date(item.published).toLocaleDateString('fr-FR'): ''].filter(Boolean).join(' · ');card.append(meta);
+    const feedback=document.createElement('section');feedback.className='mf-feedback mf-card-feedback';feedback.dataset.mfFeedback='';feedback.dataset.mfCardVote=item.url||item.title;feedback.dataset.mfKey='article:'+(item.url||item.title);feedback.innerHTML='<h3>Votre avis sur cet article</h3><div class="mf-feedback-actions"><button type="button" data-mf-vote="like" aria-pressed="false">👍 J’aime <strong data-mf-count="like">0</strong></button><button type="button" data-mf-vote="dislike" aria-pressed="false">👎 Je n’aime pas <strong data-mf-count="dislike">0</strong></button></div><p data-mf-feedback-status aria-live="polite">Chargement…</p>';card.append(feedback);
     grid.append(card);
    });
    more.hidden=shown>=items.length;
