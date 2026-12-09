@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 780" role="img" aria-labelledby="t d">
+<title id="t">المغرب وأمنه الطاقي</title><desc id="d">مصفاة نفط وأنابيب تخزين وصهاريج أمام خريطة المغرب والعلم المغربي.</desc>
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#162b43"/><stop offset="1" stop-color="#293b4c"/></linearGradient>
+ <linearGradient id="sun" x2="0" y2="1"><stop stop-color="#f6d78b"/><stop offset="1" stop-color="#c77c35"/></linearGradient>
+ <linearGradient id="steel" x2="1" y2="1"><stop stop-color="#d5e0e7"/><stop offset=".5" stop-color="#71889a"/><stop offset="1" stop-color="#34495b"/></linearGradient>
+ <linearGradient id="red" x2="1"><stop stop-color="#a80f28"/><stop offset="1" stop-color="#e52b43"/></linearGradient>
+ <filter id="shadow"><feGaussianBlur stdDeviation="10"/></filter>
+</defs>
+<rect width="1400" height="780" fill="url(#sky)"/>
+<circle cx="1120" cy="160" r="100" fill="url(#sun)" opacity=".95"/>
+<path d="M0 500 Q250 390 470 495 T900 475 T1400 440 V780 H0Z" fill="#172a29"/>
+<path d="M0 590 Q270 520 530 590 T1030 560 T1400 575 V780 H0Z" fill="#0e1b20"/>
+<g opacity=".45" fill="#c28a51"><path d="M0 525l180-50 120 65-200 45z"/><path d="M950 500l180-65 270 65-190 60z"/></g>
+<!-- refinery towers -->
+<g stroke="#d6e0e8" stroke-width="7" fill="url(#steel)">
+ <rect x="330" y="245" width="82" height="300" rx="7"/><rect x="455" y="180" width="72" height="365" rx="7"/><rect x="575" y="270" width="92" height="275" rx="7"/>
+ <rect x="720" y="220" width="66" height="325" rx="7"/><rect x="835" y="300" width="85" height="245" rx="7"/>
+ <path d="M340 245h62l-10-65h-42zM465 180h52l-8-80h-36zM590 270h62l-8-70h-46zM730 220h46l-7-65h-32z" />
+</g>
+<g stroke="#f2c56a" stroke-width="9" fill="none">
+ <path d="M370 300h170v70h115v-35h130v100h120"/><path d="M490 180v-55h150v85"/><path d="M760 220v-75h115v145"/>
+</g>
+<g fill="#f4d48a"><circle cx="370" cy="330" r="9"/><circle cx="490" cy="265" r="9"/><circle cx="620" cy="340" r="9"/><circle cx="755" cy="300" r="9"/><circle cx="875" cy="395" r="9"/></g>
+<!-- storage tanks -->
+<g stroke="#b9c8d4" stroke-width="8" fill="url(#steel)">
+ <ellipse cx="190" cy="550" rx="95" ry="28"/><path d="M95 550v105q95 48 190 0V550"/><ellipse cx="190" cy="655" rx="95" ry="28" fill="#40576a"/>
+ <ellipse cx="1050" cy="540" rx="115" ry="30"/><path d="M935 540v115q115 50 230 0V540"/><ellipse cx="1050" cy="655" rx="115" ry="30" fill="#40576a"/>
+ <ellipse cx="1260" cy="590" rx="75" ry="22"/><path d="M1185 590v75q75 35 150 0v-75"/><ellipse cx="1260" cy="665" rx="75" ry="22" fill="#40576a"/>
+</g>
+<!-- pipeline -->
+<path d="M0 690 H1400" stroke="#b7c7d2" stroke-width="30" fill="none"/><path d="M0 690 H1400" stroke="#526c7e" stroke-width="18" fill="none"/>
+<g fill="#f4c85e"><circle cx="230" cy="690" r="9"/><circle cx="600" cy="690" r="9"/><circle cx="980" cy="690" r="9"/></g>
+<!-- Morocco silhouette -->
+<path d="M1070 250l70-20 40 25-14 52 35 30-24 43-3 60-48 30-17 70-42 18-23-50-46-20 12-55-30-37 34-45-4-55 45-46z" fill="url(#red)" stroke="#f0c65b" stroke-width="6"/>
+<path d="M1115 310l13 25 28 4-21 19 5 28-25-14-25 14 5-28-21-19 28-4z" fill="#087b4b" stroke="#f6e2b4" stroke-width="4"/>
+<!-- flag -->
+<path d="M65 100v230" stroke="#d9e2e8" stroke-width="12"/><path d="M75 110h240v140H75z" fill="#c51e35"/><path d="M195 145l13 30 33 3-25 22 7 32-28-17-28 17 7-32-25-22 33-3z" fill="none" stroke="#087b4b" stroke-width="8"/>
+<!-- title panel -->
+<rect x="245" y="35" width="870" height="105" rx="24" fill="#08131f" opacity=".9" stroke="#f0c65b" stroke-width="3"/>
+<text x="680" y="105" font-family="Arial,Tahoma,sans-serif" font-size="54" font-weight="900" text-anchor="middle" fill="#fff">أمن الطاقة أولوية وطنية</text>
+<rect x="280" y="710" width="840" height="52" rx="18" fill="#101923" stroke="#f0c65b" stroke-width="2"/>
+<text x="700" y="747" font-family="Arial,Tahoma,sans-serif" font-size="29" font-weight="800" text-anchor="middle" fill="#ffe08a">التكرير والتخزين والسيادة الاقتصادية</text>
+</svg>
