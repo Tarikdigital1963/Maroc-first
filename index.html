@@ -224,6 +224,19 @@ body.menu-open{overflow:hidden}
 @media(max-width:899px){.mf-desktop-nav{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
+
+<style id="mf-tbourida-style">
+.mf-tbourida-hero{margin:0 0 22px;padding:clamp(14px,3vw,26px);border:3px solid #d6b45e;border-radius:18px;background:linear-gradient(135deg,#32151d 0%,#172333 52%,#123d2c 100%);box-shadow:0 10px 30px #0007;text-align:center}
+.mf-tbourida-hero h2{margin:5px 0 8px;color:#ffe08a;font-size:clamp(2.1rem,7vw,4.5rem);line-height:1.08;font-weight:1000;text-shadow:0 4px 18px #000}
+.mf-tbourida-ar{margin:0 0 16px;color:#fff;font-size:clamp(2rem,6vw,3.5rem);font-weight:1000;direction:rtl}
+.mf-tbourida-frame{overflow:hidden;border:5px solid #d6b45e;border-radius:14px;background:#080e14}
+.mf-tbourida-frame img{display:block;width:100%;height:clamp(230px,50vw,470px);object-fit:cover;object-position:center;transition:opacity .35s ease}
+.mf-tbourida-caption{padding:11px 12px;background:#0b1722;color:#fff;font-size:1.04rem;font-weight:800}
+.mf-tbourida-controls{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;padding-top:12px}
+.mf-tbourida-controls button{min-width:52px}
+.mf-tbourida-note{margin:10px 0 0;color:#e1e8ef;font-size:.9rem}
+@media(prefers-reduced-motion:reduce){.mf-tbourida-frame img{transition:none}}
+</style>
 </head>
 <body>
 <a class="mf-skip-link" href="#accueil">Aller au contenu principal</a>
@@ -288,6 +301,23 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 
 
+
+<section id="tbourida-marocaine" class="mf-tbourida-hero" aria-labelledby="mf-tbourida-title">
+ <p class="eyebrow">🇲🇦 Patrimoine vivant · Art équestre · Tradition marocaine</p>
+ <h2 id="mf-tbourida-title">LA TBOURIDA MAROCAINE</h2>
+ <p class="mf-tbourida-ar" lang="ar" dir="rtl">التبوريدة المغربية</p>
+ <div class="mf-tbourida-frame" id="mf-tbourida-slider" aria-label="Diaporama de sept photographies de la Tbourida marocaine">
+  <img id="mf-tbourida-image" src="https://commons.wikimedia.org/wiki/Special:FilePath/Fantasia_in_Morocco_1.JPG?width=1600" alt="Cavaliers marocains en tenue traditionnelle lors du Festival du cheval à El Jadida" loading="eager">
+ </div>
+ <div class="mf-tbourida-caption" id="mf-tbourida-caption" aria-live="polite">El Jadida · Cavaliers et chevaux richement harnachés au Festival du cheval.</div>
+ <div class="mf-tbourida-controls">
+  <button type="button" class="secondary" id="mf-tbourida-prev" aria-label="Photo précédente">❮</button>
+  <button type="button" class="secondary" id="mf-tbourida-pause" aria-label="Mettre le diaporama en pause">Ⅱ Pause</button>
+  <button type="button" class="secondary" id="mf-tbourida-next" aria-label="Photo suivante">❯</button>
+ </div>
+ <p class="mf-tbourida-note" lang="ar" dir="rtl">فنّ عريق يجمع الفروسية والزيّ التقليدي والتناسق بين الفرسان والخيول، تراث مغربي حيّ تتوارثه الأجيال.</p>
+ <p class="mf-tbourida-note">Sept photographies avec crédits et licences : Wikimedia Commons · CC BY-SA 3.0 / CC BY-SA 4.0 selon chaque image. <a href="https://ich.unesco.org/en/RL/tbourida-01483" target="_blank" rel="noopener noreferrer">La Tbourida au patrimoine culturel immatériel de l’UNESCO</a>.</p>
+</section>
 
 <section id="zellige-marocain" class="mf-zellige-hero" aria-labelledby="zellige-title">
  <p class="eyebrow">🇲🇦 Patrimoine · Artisanat · Art marocain</p>
@@ -985,6 +1015,46 @@ setInterval(loadWeather,15*60*1000);
  function start(){stop();if(!paused)timer=setInterval(()=>show(index+1),6000);pause.textContent=paused?'▶ Lire':'Ⅱ Pause';}
  prev.addEventListener('click',()=>{show(index-1);start();});next.addEventListener('click',()=>{show(index+1);start();});pause.addEventListener('click',()=>{paused=!paused;start();});
  panel.addEventListener('mouseenter',stop);panel.addEventListener('mouseleave',start);panel.addEventListener('focusin',stop);panel.addEventListener('focusout',start);document.addEventListener('visibilitychange',()=>document.hidden?stop():start());
+ show(0);start();
+})();
+</script>
+
+<script id="mf-tbourida-carousel-script">
+(function(){
+ const panel=document.getElementById('mf-tbourida-slider');
+ const img=document.getElementById('mf-tbourida-image');
+ const caption=document.getElementById('mf-tbourida-caption');
+ const prev=document.getElementById('mf-tbourida-prev');
+ const next=document.getElementById('mf-tbourida-next');
+ const pause=document.getElementById('mf-tbourida-pause');
+ if(!panel||!img||!caption||!prev||!next||!pause)return;
+ const slides=[
+  {src:'https://commons.wikimedia.org/wiki/Special:FilePath/Fantasia_in_Morocco_1.JPG?width=1600',alt:'Cavaliers marocains au Festival du cheval à El Jadida',caption:'El Jadida · La charge des cavaliers au Festival du cheval',credit:'M. Rais · Wikimedia Commons · CC BY-SA 3.0',url:'https://commons.wikimedia.org/wiki/File:Fantasia_in_Morocco_1.JPG'},
+  {src:'https://commons.wikimedia.org/wiki/Special:FilePath/Fantasia_in_Morocco_2.JPG?width=1600',alt:'Groupe de cavaliers en pleine fantasia à El Jadida',caption:'El Jadida · La précision du mouvement collectif',credit:'Rais67 · Wikimedia Commons · CC BY-SA 3.0',url:'https://commons.wikimedia.org/wiki/File:Fantasia_in_Morocco_2.JPG'},
+  {src:'https://commons.wikimedia.org/wiki/Special:FilePath/Fantasia_in_Morocco_3.JPG?width=1600',alt:'Cavaliers et chevaux pendant une fantasia au Maroc',caption:'El Jadida · Le galop et la synchronisation de la sorba',credit:'M. Rais · Wikimedia Commons · CC BY-SA 3.0',url:'https://commons.wikimedia.org/wiki/File:Fantasia_in_Morocco_3.JPG'},
+  {src:'https://commons.wikimedia.org/wiki/Special:FilePath/Fantasia_in_Morocco_4.JPG?width=1600',alt:'Fantasia marocaine au Festival du cheval à El Jadida',caption:'El Jadida · L’élégance des chevaux et des harnachements',credit:'M. Rais · Wikimedia Commons · CC BY-SA 3.0',url:'https://commons.wikimedia.org/wiki/File:Fantasia_in_Morocco_4.JPG'},
+  {src:'https://commons.wikimedia.org/wiki/Special:FilePath/Fantasia_Maroc.JPG?width=1600',alt:'Fantasia traditionnelle à Casablanca',caption:'Casablanca · Une tradition équestre célébrée dans tout le Royaume',credit:'M. Rais · Wikimedia Commons · CC BY-SA 3.0',url:'https://commons.wikimedia.org/wiki/File:Fantasia_Maroc.JPG'},
+  {src:'https://commons.wikimedia.org/wiki/Special:FilePath/Fantasia_Rider_-_Chez_Ali_-_Marrakesh.jpg?width=1600',alt:'Cavalier de fantasia à Marrakech',caption:'Marrakech · Le cavalier et son cheval de parade',credit:'Anass Sedrati · Wikimedia Commons · CC BY-SA 4.0',url:'https://commons.wikimedia.org/wiki/File:Fantasia_Rider_-_Chez_Ali_-_Marrakesh.jpg'},
+  {src:'https://commons.wikimedia.org/wiki/Special:FilePath/Fantasia_rider_from_Zayane_(Middle_Atlas)_-_Morocco.jpg?width=1600',alt:'Cavalier de fantasia de la région des Zayanes dans le Moyen Atlas',caption:'Moyen Atlas · La tradition équestre des Zayanes',credit:'Anass Sedrati · Wikimedia Commons · CC BY-SA 4.0',url:'https://commons.wikimedia.org/wiki/File:Fantasia_rider_from_Zayane_(Middle_Atlas)_-_Morocco.jpg'}
+ ];
+ let index=0,timer=null,paused=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ function show(n){
+  index=(n+slides.length)%slides.length;
+  const s=slides[index],preload=new Image();
+  img.style.opacity='.25';
+  preload.onload=function(){img.src=s.src;img.alt=s.alt;img.style.opacity='1';};
+  preload.onerror=function(){img.style.opacity='1';caption.textContent=s.caption+' · Chargement de la photo impossible pour le moment. '+s.credit;};
+  preload.src=s.src;
+  caption.textContent=s.caption+' · Crédit : '+s.credit+' · <a href="'+s.url+'" target="_blank" rel="noopener noreferrer">Voir la source</a>';
+ }
+ function stop(){if(timer){clearInterval(timer);timer=null;}}
+ function start(){stop();if(!paused)timer=setInterval(()=>show(index+1),8000);pause.textContent=paused?'▶ Lire':'Ⅱ Pause';pause.setAttribute('aria-label',paused?'Reprendre le diaporama':'Mettre le diaporama en pause');}
+ prev.addEventListener('click',()=>{show(index-1);start();});
+ next.addEventListener('click',()=>{show(index+1);start();});
+ pause.addEventListener('click',()=>{paused=!paused;start();});
+ panel.addEventListener('mouseenter',stop);panel.addEventListener('mouseleave',start);
+ panel.addEventListener('focusin',stop);panel.addEventListener('focusout',start);
+ document.addEventListener('visibilitychange',()=>document.hidden?stop():start());
  show(0);start();
 })();
 </script>
