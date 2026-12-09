@@ -109,9 +109,11 @@
     throw new Error("HTTP " + response.status + " " + detail.slice(0, 180));
   }
 
-  document.querySelectorAll("[data-article-votes]").forEach(root => {
+  function bindVoteRoot(root) {
+    if (!root || root.dataset.voteBound === "1") return;
     const slug = (root.getAttribute("data-article-votes") || "").trim();
     if (!/^[a-z0-9][a-z0-9-]{0,119}$/.test(slug)) return;
+    root.dataset.voteBound = "1";
 
     let rows = [];
     loadVotes(slug)
@@ -133,5 +135,19 @@
         }
       });
     });
+  }
+
+  function scanVoteRoots(node) {
+    if (!node) return;
+    if (node.nodeType === 1 && node.matches("[data-article-votes]")) bindVoteRoot(node);
+    if (node.querySelectorAll) node.querySelectorAll("[data-article-votes]").forEach(bindVoteRoot);
+  }
+
+  scanVoteRoots(document);
+  const observer = new MutationObserver(records => {
+    records.forEach(record => record.addedNodes.forEach(scanVoteRoots));
   });
+  if (document.documentElement) {
+    observer.observe(document.documentElement, { childList: true, subtree: true });
+  }
 })();
