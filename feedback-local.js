@@ -112,7 +112,7 @@
 
   window.MFCreateCardFeedback = function(id, heading) {
     const holder = document.createElement("div");
-    holder.innerHTML = makeMarkup("article:" + id, heading || "Votre avis sur cet article", true);
+    holder.innerHTML = makeMarkup("article-card", heading || "Votre avis sur cet article", true);
     const root = holder.firstElementChild;
     root.dataset.mfCardVote = id;
     root.dataset.mfKey = "article:" + id;
