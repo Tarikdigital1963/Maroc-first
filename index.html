@@ -846,8 +846,8 @@ setInterval(loadWeather,15*60*1000);
     const articleUrl=new URL(item.url,location.href);
     const articleSlug=articleUrl.origin===location.origin?articleUrl.pathname.split('/').pop().replace(/\\.html?$/i,'').toLowerCase():'';
     if(articleSlug&&/^[a-z0-9][a-z0-9-]{0,119}$/.test(articleSlug)){
-     const feedback=document.createElement('section');feedback.className='article-votes mf-card-feedback';feedback.dataset.articleVotes=articleSlug;
-     feedback.innerHTML='<h3>Votre avis sur cet article</h3><div class="vote-actions"><button type="button" data-vote="like" aria-pressed="false">👍 J’aime <strong data-count="like">0</strong></button><button type="button" data-vote="dislike" aria-pressed="false">👎 Je n’aime pas <strong data-count="dislike">0</strong></button></div><p data-vote-status aria-live="polite">Chargement…</p>';card.append(feedback);
+     const feedback=document.createElement('section');feedback.className='mf-feedback mf-card-feedback';feedback.dataset.articleVotes=articleSlug;
+     feedback.innerHTML='<h3>Votre avis sur cet article</h3><div class="mf-feedback-actions"><button type="button" data-vote="like" aria-pressed="false">👍 J’aime <strong data-count="like">0</strong></button><button type="button" data-vote="dislike" aria-pressed="false">👎 Je n’aime pas <strong data-count="dislike">0</strong></button></div><p data-vote-status aria-live="polite">Chargement…</p>';card.append(feedback);
     }
     grid.append(card);
    });
@@ -1075,10 +1075,10 @@ setInterval(loadWeather,15*60*1000);
 })();
 </script>
 
-<section class="article-votes wrap" data-article-votes="site-home" aria-label="Votre avis sur Maroc First">
+<section class="mf-feedback wrap" data-article-votes="site-home" aria-label="Votre avis sur Maroc First">
 <h2>Votre avis sur Maroc First</h2>
 <p>Notre revue vous plaît-elle ? Votre opinion compte.</p>
-<div class="vote-actions">
+<div class="mf-feedback-actions">
 <button type="button" data-vote="like" aria-pressed="false">👍 J’aime Maroc First <strong data-count="like">0</strong></button>
 <button type="button" data-vote="dislike" aria-pressed="false">👎 Je n’aime pas <strong data-count="dislike">0</strong></button>
 </div>
