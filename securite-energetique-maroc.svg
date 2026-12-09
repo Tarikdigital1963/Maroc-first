@@ -1,44 +1,21 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 780" role="img" aria-labelledby="t d">
-<title id="t">المغرب وأمنه الطاقي</title><desc id="d">مصفاة نفط وأنابيب تخزين وصهاريج أمام خريطة المغرب والعلم المغربي.</desc>
-<defs>
- <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#162b43"/><stop offset="1" stop-color="#293b4c"/></linearGradient>
- <linearGradient id="sun" x2="0" y2="1"><stop stop-color="#f6d78b"/><stop offset="1" stop-color="#c77c35"/></linearGradient>
- <linearGradient id="steel" x2="1" y2="1"><stop stop-color="#d5e0e7"/><stop offset=".5" stop-color="#71889a"/><stop offset="1" stop-color="#34495b"/></linearGradient>
- <linearGradient id="red" x2="1"><stop stop-color="#a80f28"/><stop offset="1" stop-color="#e52b43"/></linearGradient>
- <filter id="shadow"><feGaussianBlur stdDeviation="10"/></filter>
-</defs>
-<rect width="1400" height="780" fill="url(#sky)"/>
-<circle cx="1120" cy="160" r="100" fill="url(#sun)" opacity=".95"/>
-<path d="M0 500 Q250 390 470 495 T900 475 T1400 440 V780 H0Z" fill="#172a29"/>
-<path d="M0 590 Q270 520 530 590 T1030 560 T1400 575 V780 H0Z" fill="#0e1b20"/>
-<g opacity=".45" fill="#c28a51"><path d="M0 525l180-50 120 65-200 45z"/><path d="M950 500l180-65 270 65-190 60z"/></g>
-<!-- refinery towers -->
-<g stroke="#d6e0e8" stroke-width="7" fill="url(#steel)">
- <rect x="330" y="245" width="82" height="300" rx="7"/><rect x="455" y="180" width="72" height="365" rx="7"/><rect x="575" y="270" width="92" height="275" rx="7"/>
- <rect x="720" y="220" width="66" height="325" rx="7"/><rect x="835" y="300" width="85" height="245" rx="7"/>
- <path d="M340 245h62l-10-65h-42zM465 180h52l-8-80h-36zM590 270h62l-8-70h-46zM730 220h46l-7-65h-32z" />
-</g>
-<g stroke="#f2c56a" stroke-width="9" fill="none">
- <path d="M370 300h170v70h115v-35h130v100h120"/><path d="M490 180v-55h150v85"/><path d="M760 220v-75h115v145"/>
-</g>
-<g fill="#f4d48a"><circle cx="370" cy="330" r="9"/><circle cx="490" cy="265" r="9"/><circle cx="620" cy="340" r="9"/><circle cx="755" cy="300" r="9"/><circle cx="875" cy="395" r="9"/></g>
-<!-- storage tanks -->
-<g stroke="#b9c8d4" stroke-width="8" fill="url(#steel)">
- <ellipse cx="190" cy="550" rx="95" ry="28"/><path d="M95 550v105q95 48 190 0V550"/><ellipse cx="190" cy="655" rx="95" ry="28" fill="#40576a"/>
- <ellipse cx="1050" cy="540" rx="115" ry="30"/><path d="M935 540v115q115 50 230 0V540"/><ellipse cx="1050" cy="655" rx="115" ry="30" fill="#40576a"/>
- <ellipse cx="1260" cy="590" rx="75" ry="22"/><path d="M1185 590v75q75 35 150 0v-75"/><ellipse cx="1260" cy="665" rx="75" ry="22" fill="#40576a"/>
-</g>
-<!-- pipeline -->
-<path d="M0 690 H1400" stroke="#b7c7d2" stroke-width="30" fill="none"/><path d="M0 690 H1400" stroke="#526c7e" stroke-width="18" fill="none"/>
-<g fill="#f4c85e"><circle cx="230" cy="690" r="9"/><circle cx="600" cy="690" r="9"/><circle cx="980" cy="690" r="9"/></g>
-<!-- Morocco silhouette -->
-<path d="M1070 250l70-20 40 25-14 52 35 30-24 43-3 60-48 30-17 70-42 18-23-50-46-20 12-55-30-37 34-45-4-55 45-46z" fill="url(#red)" stroke="#f0c65b" stroke-width="6"/>
-<path d="M1115 310l13 25 28 4-21 19 5 28-25-14-25 14 5-28-21-19 28-4z" fill="#087b4b" stroke="#f6e2b4" stroke-width="4"/>
-<!-- flag -->
-<path d="M65 100v230" stroke="#d9e2e8" stroke-width="12"/><path d="M75 110h240v140H75z" fill="#c51e35"/><path d="M195 145l13 30 33 3-25 22 7 32-28-17-28 17 7-32-25-22 33-3z" fill="none" stroke="#087b4b" stroke-width="8"/>
-<!-- title panel -->
-<rect x="245" y="35" width="870" height="105" rx="24" fill="#08131f" opacity=".9" stroke="#f0c65b" stroke-width="3"/>
-<text x="680" y="105" font-family="Arial,Tahoma,sans-serif" font-size="54" font-weight="900" text-anchor="middle" fill="#fff">أمن الطاقة أولوية وطنية</text>
-<rect x="280" y="710" width="840" height="52" rx="18" fill="#101923" stroke="#f0c65b" stroke-width="2"/>
-<text x="700" y="747" font-family="Arial,Tahoma,sans-serif" font-size="29" font-weight="800" text-anchor="middle" fill="#ffe08a">التكرير والتخزين والسيادة الاقتصادية</text>
-</svg>
+<title id="t">شبكة وطنية مقترحة لنقل وتخزين المحروقات في المغرب</title><desc id="d">خريطة المغرب ومسارات تربط الشمال والوسط وفاس ومكناس وسوس والجنوب، مع شاحنات صهريجية وخزانات وميناء ومنشأة صناعية.</desc>
+<defs><linearGradient id="bg" x2="0" y2="1"><stop stop-color="#10243b"/><stop offset="1" stop-color="#07111d"/></linearGradient><linearGradient id="steel" x2="1" y2="1"><stop stop-color="#eef5f8"/><stop offset=".55" stop-color="#9aafbd"/><stop offset="1" stop-color="#526b7e"/></linearGradient><linearGradient id="red" x2="1"><stop stop-color="#a30d2c"/><stop offset="1" stop-color="#e52c45"/></linearGradient><filter id="shadow"><feGaussianBlur stdDeviation="9"/></filter></defs>
+<rect width="1400" height="780" fill="url(#bg)"/><circle cx="1160" cy="120" r="82" fill="#f3c96a" opacity=".16"/>
+<path d="M0 600Q240 530 470 590T920 570T1400 600V780H0Z" fill="#0c1c25"/><path d="M0 675Q350 615 700 675T1400 650V780H0Z" fill="#122c2b"/>
+<text x="700" y="70" fill="#ffe08a" font-size="43" font-weight="bold" text-anchor="middle" font-family="Arial,Tahoma">المغرب · شبكة وطنية مقترحة للأمن الطاقي</text>
+<text x="700" y="116" fill="#eaf2f8" font-size="23" text-anchor="middle" font-family="Arial,Tahoma">التخزين الجهوي · النقل الذكي · تأمين الإمدادات</text>
+<path d="M380 190L535 165L640 205L690 280L655 360L690 435L635 505L610 590L520 640L470 595L440 520L395 470L365 390L320 325L335 250Z" fill="#b51f38" stroke="#ffe08a" stroke-width="7"/>
+<path d="M405 230L520 210L615 245L640 300L610 360L640 430L590 500L570 565L510 600L480 550L455 480L410 430L380 360L355 300Z" fill="#d83248" opacity=".65"/>
+<path d="M505 290l8-22 8 22 23 0-18 13 7 22-20-14-20 14 7-22-18-13z" fill="#fff"/>
+<g fill="none" stroke="#f4c85e" stroke-width="8" stroke-linecap="round" stroke-dasharray="15 13"><path d="M555 235Q690 190 840 220"/><path d="M555 335Q710 360 850 380"/><path d="M535 430Q700 500 900 520"/><path d="M505 545Q650 620 820 650"/></g>
+<g fill="#fff" stroke="#f0c65b" stroke-width="5"><circle cx="555" cy="235" r="13"/><circle cx="555" cy="335" r="13"/><circle cx="535" cy="430" r="13"/><circle cx="505" cy="545" r="13"/><circle cx="840" cy="220" r="13"/><circle cx="850" cy="380" r="13"/><circle cx="900" cy="520" r="13"/><circle cx="820" cy="650" r="13"/></g>
+<g transform="translate(900 165)"><path d="M0 170h420v22H0z" fill="#36556b"/><path d="M55 168V35h12v133M55 40h165M220 40v128M65 58l155 90" stroke="#d8e5ed" stroke-width="9" fill="none"/><path d="M245 168V80h10v88M250 85h110" stroke="#d8e5ed" stroke-width="8" fill="none"/>
+<g fill="url(#steel)" stroke="#d9e4eb" stroke-width="6"><ellipse cx="355" cy="105" rx="60" ry="18"/><path d="M295 105v65q60 28 120 0v-65"/><ellipse cx="355" cy="170" rx="60" ry="18" fill="#536d80"/><ellipse cx="235" cy="120" rx="45" ry="14"/><path d="M190 120v48q45 22 90 0v-48"/><ellipse cx="235" cy="168" rx="45" ry="14" fill="#536d80"/></g>
+<text x="210" y="225" fill="#ffe08a" font-size="24" font-weight="bold" text-anchor="middle" font-family="Arial,Tahoma">ميناء · خزانات · استقبال</text></g>
+<path d="M0 710Q350 660 700 710T1400 690" stroke="#526273" stroke-width="74" fill="none"/><path d="M0 710Q350 660 700 710T1400 690" stroke="#f5d37b" stroke-width="5" stroke-dasharray="30 24" fill="none"/>
+<g transform="translate(100 575)"><ellipse cx="180" cy="132" rx="210" ry="22" fill="#000" opacity=".35" filter="url(#shadow)"/><path d="M5 60Q10 18 60 18H255Q290 18 300 60V105H5Z" fill="url(#steel)" stroke="#dce7ee" stroke-width="5"/><path d="M20 58Q25 28 62 28H245Q270 28 280 58Z" fill="#e9f1f5"/><path d="M285 70h82l48 38H285z" fill="#c5d2db" stroke="#e3ebef" stroke-width="4"/><circle cx="80" cy="111" r="25" fill="#101820" stroke="#dbe4ea" stroke-width="7"/><circle cx="340" cy="111" r="25" fill="#101820" stroke="#dbe4ea" stroke-width="7"/><rect x="30" y="0" width="225" height="82" rx="38" fill="url(#steel)" stroke="#f3f7f9" stroke-width="5"/><path d="M40 40h205" stroke="#71889a" stroke-width="4"/><text x="145" y="70" fill="#173047" font-size="20" font-weight="bold" text-anchor="middle" font-family="Arial">محروقات</text></g>
+<g transform="translate(565 605) scale(.76)"><ellipse cx="180" cy="132" rx="210" ry="22" fill="#000" opacity=".35" filter="url(#shadow)"/><path d="M5 60Q10 18 60 18H255Q290 18 300 60V105H5Z" fill="url(#steel)" stroke="#dce7ee" stroke-width="5"/><path d="M20 58Q25 28 62 28H245Q270 28 280 58Z" fill="#e9f1f5"/><path d="M285 70h82l48 38H285z" fill="#c5d2db" stroke="#e3ebef" stroke-width="4"/><circle cx="80" cy="111" r="25" fill="#101820" stroke="#dbe4ea" stroke-width="7"/><circle cx="340" cy="111" r="25" fill="#101820" stroke="#dbe4ea" stroke-width="7"/><rect x="30" y="0" width="225" height="82" rx="38" fill="url(#steel)" stroke="#f3f7f9" stroke-width="5"/><path d="M40 40h205" stroke="#71889a" stroke-width="4"/><text x="145" y="70" fill="#173047" font-size="20" font-weight="bold" text-anchor="middle" font-family="Arial">غازوال</text></g>
+<g font-family="Arial,Tahoma" font-size="24" font-weight="bold" fill="#fff"><text x="865" y="225">الشمال والشرق</text><text x="870" y="385">الوسط</text><text x="920" y="525">فاس · مكناس</text><text x="850" y="650">سوس والجنوب</text></g>
+<rect x="35" y="145" width="265" height="185" rx="18" fill="#102236" stroke="#f0c65b" stroke-width="3"/><text x="168" y="190" fill="#ffe08a" font-size="27" font-weight="bold" text-anchor="middle" font-family="Arial,Tahoma">أهداف الشبكة</text><g fill="#fff" font-size="21" font-family="Arial,Tahoma"><text x="270" y="235" text-anchor="end">تقليل مسافات النقل</text><text x="270" y="273" text-anchor="end">تأمين المخزون</text><text x="270" y="311" text-anchor="end">خدمة الجهات بعدالة</text></g>
+<text x="700" y="760" fill="#ffe08a" font-size="21" font-weight="bold" text-anchor="middle" font-family="Arial,Tahoma">تصور توضيحي للنقاش والدراسة · ليس خريطة منشآت معتمدة</text></svg>
