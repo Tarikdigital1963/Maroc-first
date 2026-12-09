@@ -94,6 +94,11 @@ footer{text-align:center;color:#9daabd;border-top:1px solid #ffffff20;padding:25
 <button type="button" id="share-native">Partager…</button><button type="button" id="copy-link">Copier le lien</button>
 </div><p class="status" id="share-status" aria-live="polite">Pour TikTok, copiez le lien puis collez-le dans votre publication ou votre biographie.</p>
 </section>
+<section class="mf-feedback" data-mf-feedback data-mf-key="page:landing" aria-label="Votre avis sur cette page">
+<h2>Votre avis sur cette page</h2><div class="mf-feedback-actions">
+<button type="button" data-mf-vote="like" aria-pressed="false">👍 J’aime <strong data-mf-count="like">0</strong></button>
+<button type="button" data-mf-vote="dislike" aria-pressed="false">👎 Je n’aime pas <strong data-mf-count="dislike">0</strong></button>
+</div><p data-mf-feedback-status aria-live="polite">Chargement…</p></section>
 </main>
 <footer><p><strong>MAROC FIRST</strong> · <span lang="ar" dir="rtl">المغرب أولاً</span></p><p>Actualités · Télévision · Radio · Culture · Médias</p><p><a href="https://tarikdigital1963.github.io/Maroc-first/">Accéder au site principal</a></p><small>© <span id="year"></span> Maroc First. Tous droits réservés.</small></footer>
 </div>
@@ -105,5 +110,6 @@ document.getElementById('copy-link').addEventListener('click',async()=>{try{awai
 document.getElementById('share-native').addEventListener('click',async()=>{if(navigator.share){try{await navigator.share({title:'MAROC FIRST',text:'Découvrez Maroc First : actualités, télévision et Radio Mars en direct.',url:landingUrl});}catch(e){}}else{status.textContent='Le partage direct n’est pas disponible ici. Utilisez les boutons ou Copiez le lien.';}});
 </script>
 <script src="actualites.js" data-section="maroc" defer></script>
+<script src="feedback-local.js" defer></script>
 </body>
 </html>
