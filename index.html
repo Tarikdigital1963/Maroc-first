@@ -1075,6 +1075,14 @@ setInterval(loadWeather,15*60*1000);
 })();
 </script>
 
+<section class="mf-feedback wrap" aria-label="S’abonner à Maroc First" style="margin-bottom:18px">
+<h2>Suivez Maroc First</h2>
+<p>Votre soutien nous aide à faire connaître le journal.</p>
+<button type="button" id="mf-subscribe-button" style="min-height:54px;padding:12px 22px;font-size:1.1rem;font-weight:800">🔔 S’abonner / اشترك</button>
+<p style="font-size:1.05rem;font-weight:800;margin-top:12px">Abonnements enregistrés : <strong id="mf-subscribe-count" aria-live="polite">…</strong></p>
+<p id="mf-subscribe-status" aria-live="polite">Chargement du compteur…</p>
+</section>
+
 <section class="mf-feedback wrap" data-article-votes="site-home" aria-label="Votre avis sur Maroc First">
 <h2>Votre avis sur Maroc First</h2>
 <p>Notre revue vous plaît-elle ? Votre opinion compte.</p>
@@ -1085,5 +1093,6 @@ setInterval(loadWeather,15*60*1000);
 <p data-vote-status aria-live="polite">Chargement…</p>
 </section>
 
+<script src="subscribe-counter.js" defer></script>
 <script src="article-votes.js" defer></script>
 </body></html>
