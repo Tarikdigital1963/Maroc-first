@@ -99,6 +99,12 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);margin
 <p id="feed-status" class="muted">Chargement des actualités…</p><div id="feed-list" class="feed" aria-live="polite"></div>
 <p class="muted">Les titres et liens renvoient aux médias d’origine. Les images de cette page sont des illustrations éditoriales et non des photographies garanties des événements cités. Les actualités automatiques affichent les contenus disponibles dans les flux et les archives.</p>
 </section>
+<section class="mf-feedback" data-mf-feedback data-mf-key="page:culture" aria-label="Votre avis sur cette page">
+<h2>Votre avis sur cette page</h2>
+<div class="mf-feedback-actions">
+<button type="button" data-mf-vote="like" aria-pressed="false">👍 J’aime <strong data-mf-count="like">0</strong></button>
+<button type="button" data-mf-vote="dislike" aria-pressed="false">👎 Je n’aime pas <strong data-mf-count="dislike">0</strong></button>
+</div><p data-mf-feedback-status aria-live="polite">Chargement…</p></section>
 </main>
 <footer><div class="wrap">✺ © Maroc First · Rédaction E.T. · <a href="index.html">Retour à l’accueil</a> · <a href="#top">Haut de page</a></div></footer>
 <script src="actualites.js" data-section="culture" defer></script>
@@ -106,4 +112,5 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);margin
 <script src="traduction.js" defer></script>
 
 <script src="promo-shopify.js" defer></script>
+<script src="feedback-local.js" defer></script>
 </body></html>
