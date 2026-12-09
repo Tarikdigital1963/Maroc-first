@@ -21,6 +21,12 @@
 <p class="result" id="total">Total des dépenses : 0,00 DH</p><p class="result" id="remaining">Reste du budget : non calculé</p>
 </section>
 <section class="card"><h2>Quelques repères pratiques</h2><ul><li>Notez les dépenses au fur et à mesure, même les petits achats.</li><li>Séparez les charges fixes des dépenses variables.</li><li>Prévoyez une ligne pour les dépenses imprévues.</li><li>Comparez les dépenses d’un mois à l’autre avant de décider où économiser.</li></ul><p class="muted">Cet outil sert au suivi personnel et ne constitue pas un conseil financier.</p></section>
+<section class="mf-feedback" data-mf-feedback data-mf-key="page:budget" aria-label="Votre avis sur cette page">
+<h2>Votre avis sur cette page</h2>
+<div class="mf-feedback-actions">
+<button type="button" data-mf-vote="like" aria-pressed="false">👍 J’aime <strong data-mf-count="like">0</strong></button>
+<button type="button" data-mf-vote="dislike" aria-pressed="false">👎 Je n’aime pas <strong data-mf-count="dislike">0</strong></button>
+</div><p data-mf-feedback-status aria-live="polite">Chargement…</p></section>
 </main><footer><div class="wrap">Maroc First · Maison & Budget</div></footer>
 <script>
 const entries=[];const rows=document.getElementById('rows');const totalEl=document.getElementById('total');const remainingEl=document.getElementById('remaining');const statusEl=document.getElementById('status');const money=n=>Number(n).toLocaleString('fr-MA',{minimumFractionDigits:2,maximumFractionDigits:2})+' DH';
@@ -32,4 +38,5 @@ render();
 </script><script src="actualites.js" data-section="budget" defer></script>
 
 <script src="traduction.js" defer></script>
+<script src="feedback-local.js" defer></script>
 </body></html>
