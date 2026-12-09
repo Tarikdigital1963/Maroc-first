@@ -237,20 +237,6 @@ body.menu-open{overflow:hidden}
 .mf-tbourida-note{margin:10px 0 0;color:#e1e8ef;font-size:.9rem}
 @media(prefers-reduced-motion:reduce){.mf-tbourida-frame img{transition:none}}
 </style>
-
-<style id="mf-live-indicators-style">
-#mf-live-indicators{position:fixed;right:16px;bottom:16px;z-index:899;width:min(260px,calc(100vw - 32px));padding:13px 14px;border:2px solid #f0c65b;border-radius:15px;background:linear-gradient(145deg,#17334a,#101923);color:#fff;box-shadow:0 6px 24px #000b;font-size:15px;line-height:1.35}
-#mf-live-indicators .mf-li-title{display:flex;align-items:center;gap:8px;margin:0 0 10px;color:#ffe08a;font-size:1.02rem;font-weight:900}
-#mf-live-indicators .mf-li-dot{width:11px;height:11px;flex:none;border-radius:50%;background:#21c779;box-shadow:0 0 0 4px #21c77933}
-#mf-live-indicators .mf-li-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-#mf-live-indicators .mf-li-item{display:flex;align-items:center;gap:8px;min-height:48px;padding:8px;border:1px solid #52647b;border-radius:10px;background:#0b1420}
-#mf-live-indicators .mf-li-icon{font-size:1.35rem;line-height:1}
-#mf-live-indicators .mf-li-label{display:block;color:#d8e2ed;font-size:.78rem}
-#mf-live-indicators .mf-li-value{display:block;color:#fff;font-size:1.12rem;font-weight:900;font-variant-numeric:tabular-nums}
-#mf-live-indicators .mf-li-foot{margin:9px 0 0;color:#c1ccda;font-size:.74rem}
-@media(max-width:520px){#mf-live-indicators{right:10px;bottom:88px;width:min(245px,calc(100vw - 20px));padding:11px 12px}#mf-live-indicators .mf-li-item{min-height:44px}}
-@media(prefers-reduced-motion:no-preference){#mf-live-indicators{animation:mf-li-appear .35s ease-out}@keyframes mf-li-appear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}}
-</style>
 </head>
 <body>
 <a class="mf-skip-link" href="#accueil">Aller au contenu principal</a>
@@ -1109,38 +1095,4 @@ setInterval(loadWeather,15*60*1000);
 
 <script src="subscribe-counter.js" defer></script>
 <script src="article-votes.js" defer></script>
-
-<aside id="mf-live-indicators" aria-label="مؤشرات تفاعل زوار Maroc First" dir="rtl">
-  <h2 class="mf-li-title"><span class="mf-li-dot" aria-hidden="true"></span> مؤشرات تفاعل القراء</h2>
-  <div class="mf-li-grid">
-    <div class="mf-li-item"><span class="mf-li-icon" aria-hidden="true">👍</span><span><span class="mf-li-label">إعجاب</span><strong class="mf-li-value" id="mf-li-likes" aria-live="polite">…</strong></span></div>
-    <div class="mf-li-item"><span class="mf-li-icon" aria-hidden="true">👎</span><span><span class="mf-li-label">عدم الإعجاب</span><strong class="mf-li-value" id="mf-li-dislikes" aria-live="polite">…</strong></span></div>
-    <div class="mf-li-item" style="grid-column:1/-1"><span class="mf-li-icon" aria-hidden="true">🔔</span><span><span class="mf-li-label">اشتراكات مسجلة</span><strong class="mf-li-value" id="mf-li-subscribers" aria-live="polite">…</strong></span></div>
-  </div>
-  <p class="mf-li-foot">تُحدَّث الأرقام تلقائياً عند تحميل بيانات التفاعل.</p>
-</aside>
-<script id="mf-live-indicators-script">
-(function(){
-  'use strict';
-  const pairs=[
-    ['mf-li-likes','[data-article-votes="site-home"] [data-count="like"]'],
-    ['mf-li-dislikes','[data-article-votes="site-home"] [data-count="dislike"]'],
-    ['mf-li-subscribers','#mf-subscribe-count']
-  ];
-  function sync(){
-    pairs.forEach(([targetId,sourceSelector])=>{
-      const target=document.getElementById(targetId);
-      const source=document.querySelector(sourceSelector);
-      if(target&&source){
-        const value=(source.textContent||'').trim();
-        if(value) target.textContent=value;
-      }
-    });
-  }
-  sync();
-  const observer=new MutationObserver(sync);
-  if(document.body) observer.observe(document.body,{subtree:true,childList:true,characterData:true});
-  window.addEventListener('pageshow',sync);
-})();
-</script>
 </body></html>
