@@ -16,7 +16,8 @@ main{padding:22px 0}.intro,.panel{background:var(--panel);border:1px solid var(-
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px}.article{background:#111b28;border:1px solid var(--line);border-radius:14px;padding:16px;overflow-wrap:anywhere;min-width:0}.article img{display:block;width:100%;height:190px;object-fit:cover;border-radius:10px;margin-bottom:12px}.visual-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px;margin:20px 0}.visual-card{overflow:hidden;background:#111b28;border:1px solid var(--line);border-radius:14px}.visual-card img{display:block;width:100%;height:175px;object-fit:cover}.visual-card div{padding:12px 14px}.visual-card strong{display:block;color:var(--gold);font-size:1.05rem}.visual-card span{display:block;color:var(--muted);font-size:.92rem}.article h3{font-size:1.15rem;line-height:1.4;margin:8px 0}.article p{margin:8px 0}.meta{font-size:.9rem}.more{margin:18px 0;padding:12px 18px;border-radius:9px;border:1px solid var(--line);background:#26364a;color:#fff;font:inherit;font-weight:bold;cursor:pointer}.hidden{display:none!important}
 footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);margin-top:30px}
 @media(max-width:520px){body{font-size:18px}.intro,.panel{padding:16px}}
-</style><style>.video-card{display:block;border:1px solid var(--line);padding:18px;border-radius:12px;background:#111b28;text-decoration:none}.video-card p{margin-bottom:0}.video-card h3{color:var(--gold)}</style></head>
+</style><style>.video-card{display:block;border:1px solid var(--line);padding:18px;border-radius:12px;background:#111b28;text-decoration:none}.video-card p{margin-bottom:0}.video-card h3{color:var(--gold)}</style><script src="feedback-local.js"></script>
+</head>
 <body>
 <header><div class="wrap"><h1>📰 Actualités et articles</h1><p>Maroc First · Toutes les publications réunies dans un seul espace</p>
 <nav aria-label="Navigation principale"><a href="index.html">🏠 Accueil</a><a href="#videos">▶️ Vidéos</a><a href="maroc.html">🇲🇦 Maroc</a><a href="international.html">🌍 International</a><a href="politique.html">🏛️ Politique</a><a href="economie.html">💰 Économie</a><a href="societe.html">👥 Société</a><a href="sport.html">⚽ Sport</a><a href="culture.html">🎭 Culture</a><a href="emploi.html">💼 Emploi</a><a href="inclusion.html">♿ Inclusion</a></nav></div></header>
@@ -71,7 +72,7 @@ if(item.image){const img=document.createElement("img");img.src=item.image;img.al
 const cat=document.createElement("p");cat.className="meta";cat.textContent=labels[item.section]||item.section;card.append(cat);
 const h=document.createElement("h3"),a=document.createElement("a");a.href=item.url;a.target="_blank";a.rel="noopener noreferrer";a.textContent=item.title;h.append(a);card.append(h);
 if(item.summary){const p=document.createElement("p");p.textContent=item.summary;card.append(p);}
-const m=document.createElement("p");m.className="meta";m.textContent=[item.source,date(item.published)].filter(Boolean).join(" · ");card.append(m);grid.append(card);
+const m=document.createElement("p");m.className="meta";m.textContent=[item.source,date(item.published)].filter(Boolean).join(" · ");card.append(m);const feedback=window.MFCreateCardFeedback(item.url||item.title,"Votre avis sur cet article");card.append(feedback);grid.append(card);
 });
 more.classList.toggle("hidden",items.length<=shown);status.textContent=items.length+" article(s) dans cette sélection. Les plus récents apparaissent en premier.";
 }
@@ -89,6 +90,7 @@ if(item.title_ar){const ar=document.createElement("h3");ar.lang="ar";ar.dir="rtl
 const dateEl=document.createElement("p");dateEl.className="meta";dateEl.textContent=[item.date,item.source].filter(Boolean).join(" · ");card.append(dateEl);
 const p=document.createElement("p");p.textContent=item.summary_fr||"";card.append(p);
 if(item.summary_ar){const ap=document.createElement("p");ap.lang="ar";ap.dir="rtl";ap.textContent=item.summary_ar;card.append(ap);}
+const feedback=window.MFCreateCardFeedback(item.url||((item.title_fr||"sport")+"-"+(item.date||"")),"Votre avis sur cet article");card.append(feedback);
 const a=document.createElement("a");a.href=item.url;a.target="_blank";a.rel="noopener noreferrer";a.textContent="Lire la source ↗";card.append(a);box.append(card);
 });document.getElementById("sports-status").textContent=items.length+" articles sportifs disponibles.";
 }).catch(()=>{document.getElementById("sports-status").textContent="Le flux sportif est temporairement indisponible.";});
@@ -103,7 +105,7 @@ window.renderMarocFirstBlog=function(data){
 const entries=data&&data.feed&&data.feed.entry?data.feed.entry:[],box=document.getElementById("blog-grid");box.replaceChildren();
 entries.forEach(entry=>{const card=document.createElement("article");card.className="article";const h=document.createElement("h3");h.textContent=entry.title&&entry.title.$t?entry.title.$t:"Publication";card.append(h);
 const raw=entry.summary&&entry.summary.$t?entry.summary.$t:entry.content&&entry.content.$t?entry.content.$t:"",tmp=document.createElement("div");tmp.innerHTML=raw;const p=document.createElement("p");p.textContent=(tmp.textContent||"").trim().slice(0,240);card.append(p);
-const link=entry.link&&entry.link.find(x=>x.rel==="alternate"&&x.type==="text/html");if(link&&link.href){const a=document.createElement("a");a.href=link.href;a.target="_blank";a.rel="noopener noreferrer";a.textContent="Lire sur Blogger ↗";card.append(a);}box.append(card);});
+const link=entry.link&&entry.link.find(x=>x.rel==="alternate"&&x.type==="text/html");if(link&&link.href){const a=document.createElement("a");a.href=link.href;a.target="_blank";a.rel="noopener noreferrer";a.textContent="Lire sur Blogger ↗";card.append(a);}const feedback=window.MFCreateCardFeedback((link&&link.href)||h.textContent,"Votre avis sur cette publication");card.append(feedback);box.append(card);});
 document.getElementById("blog-status").textContent=entries.length?entries.length+" publications récentes.":"Aucune publication disponible.";
 };
 const script=document.createElement("script");script.src=blog;script.onerror=()=>{document.getElementById("blog-status").textContent="Le blog est momentanément inaccessible. Utilisez le lien direct.";};document.head.append(script);
