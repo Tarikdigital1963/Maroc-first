@@ -126,8 +126,14 @@ figcaption,.credit{color:var(--muted);font-size:.86rem}
 <p class="credit">Espace de discussion Maroc First · Les contributions respectueuses et liées au sujet sont les bienvenues.</p>
 </article>
 <footer><p><strong>Maroc First · Dossier « Retraités marocains en détresse »</strong></p><p><a href="index.html">Retour à la page principale</a></p></footer>
+<section class="mf-feedback" data-mf-feedback data-mf-key="page:retraites-maroc" aria-label="Votre avis sur cette page">
+<h2>Votre avis sur cette page</h2><div class="mf-feedback-actions">
+<button type="button" data-mf-vote="like" aria-pressed="false">👍 J’aime <strong data-mf-count="like">0</strong></button>
+<button type="button" data-mf-vote="dislike" aria-pressed="false">👎 Je n’aime pas <strong data-mf-count="dislike">0</strong></button>
+</div><p data-mf-feedback-status aria-live="polite">Chargement…</p></section>
 </main>
 <script>
 (function(){const fr=document.getElementById('frArticle'),ar=document.getElementById('arArticle'),extraFr=document.getElementById('donneesFr'),extraAr=document.getElementById('donneesAr'),fb=document.getElementById('frBtn'),ab=document.getElementById('arBtn');function setLang(lang){const isAr=lang==='ar';fr.hidden=isAr;ar.hidden=!isAr;extraFr.hidden=isAr;extraAr.hidden=!isAr;fb.setAttribute('aria-pressed',String(!isAr));ab.setAttribute('aria-pressed',String(isAr));document.documentElement.lang=lang;}fb.addEventListener('click',()=>setLang('fr'));ab.addEventListener('click',()=>setLang('ar'));})();
 </script>
+<script src="feedback-local.js" defer></script>
 </body></html>
