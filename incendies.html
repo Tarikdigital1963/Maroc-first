@@ -37,6 +37,11 @@ button.secondary{background:#26364a;color:white;border:1px solid var(--line)}
 <section class="panel"><h2>Carte mondiale des incendies</h2><div id="map" aria-label="Carte interactive des incendies actifs"></div><p class="note">Cliquez sur un marqueur pour consulter le nom et la date de l’événement. Les marqueurs sont des signalements NASA EONET, pas une mesure de la superficie brûlée.</p></section>
 <section class="panel"><h2>Derniers événements signalés</h2><div id="alerts"><p class="status">Récupération de la liste…</p></div></section>
 <section class="panel"><h2>Source et limites</h2><p>Source : <a href="https://eonet.gsfc.nasa.gov/" target="_blank" rel="noopener">NASA Earth Observatory Natural Event Tracker (EONET)</a>, catégorie « Wildfires », événements ouverts. Les données peuvent être retardées, incomplètes ou révisées. Cette page est informative et ne remplace pas les consignes des autorités locales ni les services d’urgence.</p><p class="note">Fond cartographique © OpenStreetMap contributors. La carte et les données nécessitent une connexion Internet.</p></section>
+<section class="mf-feedback" data-mf-feedback data-mf-key="page:incendies" aria-label="Votre avis sur cette page">
+<h2>Votre avis sur cette page</h2><div class="mf-feedback-actions">
+<button type="button" data-mf-vote="like" aria-pressed="false">👍 J’aime <strong data-mf-count="like">0</strong></button>
+<button type="button" data-mf-vote="dislike" aria-pressed="false">👎 Je n’aime pas <strong data-mf-count="dislike">0</strong></button>
+</div><p data-mf-feedback-status aria-live="polite">Chargement…</p></section>
 </main>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script>
@@ -90,4 +95,5 @@ button.secondary{background:#26364a;color:white;border:1px solid var(--line)}
  });
  load();setInterval(load,10*60*1000);
 })();
-</script></body></html>
+</script><script src="feedback-local.js" defer></script>
+</body></html>
