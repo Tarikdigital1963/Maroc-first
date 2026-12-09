@@ -844,7 +844,7 @@ setInterval(loadWeather,15*60*1000);
     if(item.summary){const p=document.createElement('p');p.textContent=item.summary;card.append(p);}
     const meta=document.createElement('p');meta.className='byline';meta.textContent=[item.source,item.published?new Date(item.published).toLocaleDateString('fr-FR'): ''].filter(Boolean).join(' · ');card.append(meta);
     const articleUrl=new URL(item.url,location.href);
-    const articleSlug=articleUrl.origin===location.origin?articleUrl.pathname.split('/').pop().replace(/\\.html?$/i,'').toLowerCase():'';
+    const articleSlug=articleUrl.origin===location.origin?articleUrl.pathname.split('/').pop().replace(/\.html?$/i,'').toLowerCase():'';
     if(articleSlug&&/^[a-z0-9][a-z0-9-]{0,119}$/.test(articleSlug)){
      const feedback=document.createElement('section');feedback.className='mf-feedback mf-card-feedback';feedback.dataset.articleVotes=articleSlug;
      feedback.innerHTML='<h3>Votre avis sur cet article</h3><div class="mf-feedback-actions"><button type="button" data-vote="like" aria-pressed="false">👍 J’aime <strong data-count="like">0</strong></button><button type="button" data-vote="dislike" aria-pressed="false">👎 Je n’aime pas <strong data-count="dislike">0</strong></button></div><p data-vote-status aria-live="polite">Chargement…</p>';card.append(feedback);
