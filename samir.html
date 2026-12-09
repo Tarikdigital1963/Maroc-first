@@ -18,6 +18,17 @@ h2{font-size:clamp(1.5rem,4vw,2.1rem);color:#ffe08a;line-height:1.4;margin-top:3
 p{margin:14px 0}.question{padding:14px 18px;border-right:5px solid var(--red);background:#101923;font-weight:800}
 .note{color:var(--muted);font-size:.9rem}.sources{padding:16px;background:#101923;border:1px solid var(--line);border-radius:12px}.sources a{color:#ffe08a;display:block;margin:8px 0;overflow-wrap:anywhere}
 footer{border-top:1px solid var(--line);padding:20px 0;color:var(--muted)}a{color:#ffe08a}.back{display:inline-block;margin:14px 0;padding:10px 16px;border-radius:9px;background:var(--gold);color:#10151d;text-decoration:none;font-weight:900}
+
+.article-votes{margin:28px 0 22px;padding:22px;background:#101923;border:2px solid var(--gold);border-radius:16px;text-align:center}
+.article-votes h2{margin:0 0 14px;color:#ffe08a;font-size:1.45rem}
+.vote-actions{display:flex;justify-content:center;gap:14px;flex-wrap:wrap}
+.vote-actions button{min-width:150px;padding:13px 18px;border:2px solid var(--gold);border-radius:12px;background:#182230;color:#fff;font:700 1.05rem Arial,Tahoma,sans-serif;cursor:pointer}
+.vote-actions button:disabled{opacity:.72;cursor:default}
+.vote-actions button[aria-pressed="true"]{background:#32445a;border-color:#ffe08a}
+.vote-actions strong{display:inline-block;min-width:2ch;margin-inline-start:8px;color:#ffe08a;font-size:1.15rem}
+.article-votes [data-vote-status]{margin:12px 0 0;color:var(--muted);font-size:.9rem}
+@media(max-width:480px){.vote-actions{flex-direction:column}.vote-actions button{width:100%}}
+
 </style>
 </head>
 <body>
@@ -81,9 +92,19 @@ footer{border-top:1px solid var(--line);padding:20px 0;color:var(--muted)}a{colo
 <a href="https://2m.ma/ar/news/مستقبل-تكرير-النفط-بالمغرب-تقرير-يرصد-تحديات-التبعية-الطاقية-20261120" target="_blank" rel="noopener">القناة الثانية 2M، 20 نونبر 2026: مستقبل تكرير النفط بالمغرب</a>
 <p class="note">ملاحظة تحريرية: نسبة 64% والقدرة التخزينية المذكورتان أعلاه تخصان وضع سامير قبل التوقف، وفق تقرير مجلس المنافسة لسنة 2019. لا تعنيان أن إعادة تشغيل المصفاة ستخفض الأسعار تلقائياً.</p>
 </div>
+
+<section class="article-votes" data-article-votes="samir" aria-label="تقييم المقال">
+  <h2>ما رأيك في هذا المقال؟</h2>
+  <div class="vote-actions">
+    <button type="button" data-vote="like" aria-pressed="false">👍 أعجبني <strong data-count="like">0</strong></button>
+    <button type="button" data-vote="dislike" aria-pressed="false">👎 لم يعجبني <strong data-count="dislike">0</strong></button>
+  </div>
+  <p data-vote-status role="status" aria-live="polite">جارٍ تحميل التصويت...</p>
+</section>
 <a class="back" href="index.html">العودة إلى الصفحة الرئيسية · Maroc First</a>
 </article>
 </main>
 <footer><div class="wrap">MAROC FIRST · المغرب أولا</div></footer>
+<script src="article-votes.js" defer></script>
 </body>
 </html>
