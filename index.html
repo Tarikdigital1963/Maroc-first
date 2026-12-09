@@ -291,18 +291,19 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <section id="zellige-marocain" class="mf-zellige-hero" aria-labelledby="zellige-title">
  <p class="eyebrow">🇲🇦 Patrimoine · Artisanat · Art marocain</p>
- <h2 id="zellige-title">À la découverte du zellige marocain</h2>
+ <h2 id="zellige-title">À LA DÉCOUVERTE DU ZELLIGE MAROCAIN</h2>
  <p class="mf-zellige-ar" lang="ar" dir="rtl">الزليج المغربي</p>
- <div class="mf-zellige-frame" id="mf-zellige-slider" aria-label="Galerie animée de motifs de zellige marocain">
-  <img id="mf-zellige-image" src="images/zellige-marocain-1.svg" alt="Motif géométrique de zellige marocain aux étoiles entrelacées, bleu, vert et rouge" loading="eager">
+ <div class="mf-zellige-frame" id="mf-zellige-slider" aria-label="Galerie photographique du zellige marocain">
+  <img id="mf-zellige-image" src="https://cdn.audleytravel.com/1400/1001/60/1333250-traditional-mosaics-at-a-fountain-in-fez.jpg" alt="Zellige traditionnel de Fès, fontaine ornée de mosaïques géométriques" loading="eager" referrerpolicy="no-referrer">
  </div>
- <div class="mf-zellige-caption" id="mf-zellige-caption" aria-live="polite">L’art du zellige : géométrie, patience et savoir-faire transmis de génération en génération.</div>
+ <div class="mf-zellige-caption" id="mf-zellige-caption" aria-live="polite">Fès · Les mosaïques traditionnelles et le savoir-faire des maâlems.</div>
  <div class="mf-zellige-controls">
-  <button type="button" class="secondary" id="mf-zellige-prev" aria-label="Motif précédent">❮</button>
+  <button type="button" class="secondary" id="mf-zellige-prev" aria-label="Photo précédente">❮</button>
   <button type="button" class="secondary" id="mf-zellige-pause" aria-label="Mettre le diaporama en pause">Ⅱ Pause</button>
-  <button type="button" class="secondary" id="mf-zellige-next" aria-label="Motif suivant">❯</button>
+  <button type="button" class="secondary" id="mf-zellige-next" aria-label="Photo suivante">❯</button>
  </div>
- <p class="mf-zellige-note" lang="ar" dir="rtl">فن الزليج المغربي: دقة هندسية، صبر، ومهارة حرفية متوارثة عبر الأجيال.</p>
+ <p class="mf-zellige-note" lang="ar" dir="rtl">من فاس إلى تطوان وطنجة ومراكش ومكناس والرباط وشفشاون، رحلة في جمال الزليج المغربي.</p>
+ <p class="mf-zellige-note">Les photographies sont présentées à titre illustratif. Sources et crédits : <a href="https://zelligia.org/fr/album" target="_blank" rel="noopener">Album du zellige au Maroc</a>.</p>
 </section>
 
 <section id="handicap" class="card" aria-labelledby="handicap-title">
@@ -963,33 +964,27 @@ setInterval(loadWeather,15*60*1000);
 </script>
 
 <script src="voice-assistant.js?v=1" defer></script>
+
 <script id="mf-zellige-carousel">
 (function(){
- const img=document.getElementById('mf-zellige-image');
- const caption=document.getElementById('mf-zellige-caption');
- const prev=document.getElementById('mf-zellige-prev');
- const next=document.getElementById('mf-zellige-next');
- const pause=document.getElementById('mf-zellige-pause');
- const panel=document.getElementById('mf-zellige-slider');
+ const img=document.getElementById('mf-zellige-image'),caption=document.getElementById('mf-zellige-caption');
+ const prev=document.getElementById('mf-zellige-prev'),next=document.getElementById('mf-zellige-next'),pause=document.getElementById('mf-zellige-pause'),panel=document.getElementById('mf-zellige-slider');
  if(!img||!caption||!prev||!next||!pause||!panel)return;
  const slides=[
-  {src:'images/zellige-marocain-1.svg',alt:'Motif géométrique de zellige marocain aux étoiles entrelacées, bleu, vert et rouge',caption:'L’art du zellige : géométrie, patience et savoir-faire transmis de génération en génération.'},
-  {src:'images/zellige-marocain-2.svg',alt:'Composition de zellige marocain en étoile, rouge, vert, bleu et ivoire',caption:'Des étoiles et des polygones assemblés pour former des compositions harmonieuses.'},
-  {src:'images/zellige-marocain-3.svg',alt:'Motif de zellige marocain avec rosace centrale et mosaïque bleue et verte',caption:'Chaque petite pièce participe à un ensemble précis, riche en couleurs et en symétrie.'},
-  {src:'images/zellige-marocain-4.svg',alt:'Motif traditionnel de zellige marocain rouge, vert et bleu sur fond ivoire',caption:'Un patrimoine artisanal marocain reconnu pour la finesse de ses découpes et de ses assemblages.'}
+ {city:'Fès',src:'https://cdn.audleytravel.com/1400/1001/60/1333250-traditional-mosaics-at-a-fountain-in-fez.jpg',alt:'Fontaine historique ornée de zellige à Fès',credit:'Audley Travel'},
+ {city:'Tétouan',src:'https://s1.akhbarona.com/files/2020/zelij%20maroc_1664659698.jpg',alt:'Composition de zellige marocain aux étoiles et rosaces',credit:'Photographie de zellige marocain'},
+ {city:'Tanger',src:'https://cdn.excursionmania.com/cdn-cgi/image/quality%3D75%2Cformat%3Dwebp%2Cw%3Dauto%2Ch%3Dauto%2Cfit%3Dscale-down%2Ctrim%3Dborder/uploads/blog/gallery/7740/1772004305.png',alt:'Fontaine ornée de mosaïques dans la médina de Tanger',credit:'ExcursionMania'},
+ {city:'Marrakech',src:'https://potteryclassmarrakech.ma/storage/2018/11/ben-youssef-madrasa--1024x1024.jpg',alt:'Galerie de la médersa Ben Youssef à Marrakech, décorée de zellige',credit:'Pottery Class Marrakech'},
+ {city:'Meknès',src:'https://www.globalmoroccoexploration.com/photos/img-pages/page-200/big/429kasbah-meknes.jpg',alt:'Porte Bab el-Mansour à Meknès et ses décors de zellige',credit:'Global Morocco Exploration'},
+ {city:'Rabat',src:'https://photos.smugmug.com/Maroc-Lovers/Rabat/Medina/i-wrwP9Cw/0/K3JL9VQPLXpG46WmJxT4tdsh6gNZNZ3zw3chmsgWW/L/old-town-rabat-morocco-10-L.jpg',alt:'Fontaines et niches en mosaïque dans la médina de Rabat',credit:'Maroc Lovers'},
+ {city:'Chefchaouen',src:'https://cdn.shopify.com/s/files/1/1993/6065/files/Depositphotos_25563191_l-2015-768x546.jpg',alt:'Mosaïque bleue et blanche inspirée de la ville de Chefchaouen',credit:'Mozaico'}
  ];
  let index=0,timer=null,paused=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
- function show(n){index=(n+slides.length)%slides.length;const s=slides[index];img.src=s.src;img.alt=s.alt;caption.textContent=s.caption;}
+ function show(n){index=(n+slides.length)%slides.length;const s=slides[index];img.style.opacity='.2';const preload=new Image();preload.onload=()=>{img.src=s.src;img.alt=s.alt;img.style.opacity='1';};preload.onerror=()=>{img.src=s.src;img.alt=s.alt;img.style.opacity='1';};preload.src=s.src;caption.textContent=s.city+' · '+s.alt+' — '+s.credit;}
  function stop(){if(timer){clearInterval(timer);timer=null;}}
- function start(){stop();if(!paused)timer=setInterval(()=>show(index+1),5000);pause.textContent=paused?'▶ Lire le diaporama':'Ⅱ Pause';pause.setAttribute('aria-label',paused?'Reprendre le diaporama':'Mettre le diaporama en pause');}
- prev.addEventListener('click',()=>{show(index-1);start();});
- next.addEventListener('click',()=>{show(index+1);start();});
- pause.addEventListener('click',()=>{paused=!paused;start();});
- panel.addEventListener('mouseenter',stop);
- panel.addEventListener('mouseleave',start);
- panel.addEventListener('focusin',stop);
- panel.addEventListener('focusout',start);
- document.addEventListener('visibilitychange',()=>document.hidden?stop():start());
+ function start(){stop();if(!paused)timer=setInterval(()=>show(index+1),6000);pause.textContent=paused?'▶ Lire':'Ⅱ Pause';}
+ prev.addEventListener('click',()=>{show(index-1);start();});next.addEventListener('click',()=>{show(index+1);start();});pause.addEventListener('click',()=>{paused=!paused;start();});
+ panel.addEventListener('mouseenter',stop);panel.addEventListener('mouseleave',start);panel.addEventListener('focusin',stop);panel.addEventListener('focusout',start);document.addEventListener('visibilitychange',()=>document.hidden?stop():start());
  show(0);start();
 })();
 </script>
