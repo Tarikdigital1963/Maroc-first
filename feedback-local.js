@@ -89,14 +89,26 @@
     </section>`;
   }
 
-  document.querySelectorAll("[data-mf-feedback]").forEach(root => {
-    bind(root, root.dataset.mfKey || location.pathname);
-  });
+  function scan(root) {
+    if (!root || root.nodeType !== 1 && root !== document) return;
+    if (root.matches && root.matches("[data-mf-feedback]")) {
+      bind(root, root.dataset.mfKey || location.pathname);
+    }
+    if (root.matches && root.matches("[data-mf-card-vote]")) {
+      const id = root.dataset.mfCardVote || "archive-card";
+      bind(root, "article:" + id);
+    }
+    if (root.querySelectorAll) {
+      root.querySelectorAll("[data-mf-feedback]").forEach(node => bind(node, node.dataset.mfKey || location.pathname));
+      root.querySelectorAll("[data-mf-card-vote]").forEach(node => bind(node, "article:" + (node.dataset.mfCardVote || "archive-card")));
+    }
+  }
 
-  document.querySelectorAll("[data-mf-card-vote]").forEach(root => {
-    const id = root.dataset.mfCardVote || "archive-card";
-    bind(root, "article:" + id);
+  scan(document);
+  const observer = new MutationObserver(records => {
+    records.forEach(record => record.addedNodes.forEach(node => scan(node)));
   });
+  if (document.documentElement) observer.observe(document.documentElement, { childList: true, subtree: true });
 
   window.MFCreateCardFeedback = function(id, heading) {
     const holder = document.createElement("div");
