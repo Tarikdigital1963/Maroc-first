@@ -21,7 +21,10 @@
     } catch (_) {
       return (window.crypto && crypto.randomUUID)
         ? crypto.randomUUID()
-        : "visitor-" + Math.random().toString(36).slice(2);
+        : "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, c => {
+            const r = Math.random() * 16 | 0;
+            return (c === "x" ? r : (r & 3 | 8)).toString(16);
+          });
     }
   }
 
@@ -55,14 +58,12 @@
       }
     });
 
-    if (ownVote) {
-      setStatus(root, "تم تسجيل تصويتك على هذا المقال.");
-    } else {
-      setStatus(root, "يمكنك التصويت مرة واحدة على هذا المقال.");
-    }
+    setStatus(root, ownVote
+      ? "تم تسجيل تصويتك على هذا المحتوى."
+      : "يمكنك التصويت مرة واحدة على هذا المحتوى.");
   }
 
-  async function loadVotes(root, slug) {
+  async function loadVotes(slug) {
     const url = SUPABASE_URL + "/rest/v1/article_votes?select=voter_id,vote&article_slug=eq." + encodeURIComponent(slug);
     const response = await fetch(url, {
       method: "GET",
@@ -97,10 +98,10 @@
       return;
     }
 
-    if (response.status === 409) {
-      const refreshed = await loadVotes(root, slug);
+    if (response.status === 409 || response.status === 400) {
+      const refreshed = await loadVotes(slug);
       render(root, refreshed);
-      setStatus(root, "سبق أن صوّت من هذا المتصفح على هذا المقال.");
+      setStatus(root, "سبق أن صوّت من هذا المتصفح على هذا المحتوى.");
       return;
     }
 
@@ -109,18 +110,16 @@
   }
 
   document.querySelectorAll("[data-article-votes]").forEach(root => {
-    const slug = root.getAttribute("data-article-votes");
-    if (!["samir", "wealth", "taxes"].includes(slug)) return;
+    const slug = (root.getAttribute("data-article-votes") || "").trim();
+    if (!/^[a-z0-9][a-z0-9-]{0,119}$/.test(slug)) return;
 
     let rows = [];
-    loadVotes(root, slug)
+    loadVotes(slug)
       .then(data => {
         rows = data;
         render(root, rows);
       })
-      .catch(() => {
-        setStatus(root, "تعذر تحميل التصويت حالياً. أعد تحميل الصفحة لاحقاً.");
-      });
+      .catch(() => setStatus(root, "تعذر تحميل التصويت حالياً. أعد تحميل الصفحة لاحقاً."));
 
     root.querySelectorAll("button[data-vote]").forEach(button => {
       button.addEventListener("click", async () => {
