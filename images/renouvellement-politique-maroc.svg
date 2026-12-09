@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 650" role="img" aria-labelledby="t d">
+<title id="t">مجلس النواب ومجلس المستشارين: أين تجديد النخب؟</title>
+<desc id="d">رسم صحفي رمزي لقاعتي مجلس النواب ومجلس المستشارين بالمغرب، وفوق كل واحدة علامة استفهام حمراء كبيرة، وأمامهما شباب مغاربة.</desc>
+<defs>
+ <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#263d55"/><stop offset="1" stop-color="#090f18"/></linearGradient>
+ <linearGradient id="red" x2="0" y2="1"><stop stop-color="#ff6475"/><stop offset="1" stop-color="#a90020"/></linearGradient>
+ <linearGradient id="gold" x2="1"><stop stop-color="#fff0a8"/><stop offset=".5" stop-color="#d7a52f"/><stop offset="1" stop-color="#fff0a8"/></linearGradient>
+ <filter id="shadow"><feGaussianBlur stdDeviation="8"/></filter>
+</defs>
+<rect width="1200" height="650" rx="28" fill="url(#bg)"/>
+<path d="M0 0H1200V12H0Z" fill="#c51f37"/><path d="M0 18H1200V25H0Z" fill="#f0c65b"/>
+<g opacity=".12" fill="#fff"><path d="M0 450L300 200 600 450 900 200 1200 450V650H0Z"/></g>
+<!-- المجلسان -->
+<g transform="translate(55 160)">
+ <rect width="490" height="285" rx="18" fill="#111b29" stroke="#f0c65b" stroke-width="4"/>
+ <rect x="18" y="18" width="454" height="50" rx="8" fill="#9e172d"/>
+ <text x="245" y="53" fill="#fff" font-size="32" font-weight="900" text-anchor="middle" font-family="Arial,Tahoma,sans-serif">مجلس النواب</text>
+ <path d="M40 245V105H450V245" fill="#26394e" stroke="#71839a" stroke-width="3"/>
+ <path d="M70 220Q245 95 420 220" fill="none" stroke="#f0c65b" stroke-width="5"/>
+ <g fill="#d7a52f"><path d="M85 215h32v15H85zM135 190h32v15h-32zM185 173h32v15h-32zM235 168h32v15h-32zM285 173h32v15h-32zM335 190h32v15h-32zM385 215h25v15h-25z"/></g>
+ <g fill="#e8edf3"><circle cx="100" cy="255" r="7"/><circle cx="150" cy="235" r="7"/><circle cx="200" cy="220" r="7"/><circle cx="250" cy="215" r="7"/><circle cx="300" cy="220" r="7"/><circle cx="350" cy="235" r="7"/><circle cx="400" cy="255" r="7"/></g>
+</g>
+<g transform="translate(655 160)">
+ <rect width="490" height="285" rx="18" fill="#111b29" stroke="#f0c65b" stroke-width="4"/>
+ <rect x="18" y="18" width="454" height="50" rx="8" fill="#9e172d"/>
+ <text x="245" y="53" fill="#fff" font-size="32" font-weight="900" text-anchor="middle" font-family="Arial,Tahoma,sans-serif">مجلس المستشارين</text>
+ <path d="M40 245V105H450V245" fill="#26394e" stroke="#71839a" stroke-width="3"/>
+ <path d="M70 220Q245 95 420 220" fill="none" stroke="#f0c65b" stroke-width="5"/>
+ <g fill="#d7a52f"><path d="M85 215h32v15H85zM135 190h32v15h-32zM185 173h32v15h-32zM235 168h32v15h-32zM285 173h32v15h-32zM335 190h32v15h-32zM385 215h25v15h-25z"/></g>
+ <g fill="#e8edf3"><circle cx="100" cy="255" r="7"/><circle cx="150" cy="235" r="7"/><circle cx="200" cy="220" r="7"/><circle cx="250" cy="215" r="7"/><circle cx="300" cy="220" r="7"/><circle cx="350" cy="235" r="7"/><circle cx="400" cy="255" r="7"/></g>
+</g>
+<!-- علامات استفهام ضخمة -->
+<g font-family="Arial,sans-serif" font-weight="900" text-anchor="middle" fill="url(#red)" stroke="#fff0a8" stroke-width="2" paint-order="stroke">
+ <text x="300" y="160" font-size="170">؟</text>
+ <text x="900" y="160" font-size="170">؟</text>
+</g>
+<!-- الشباب -->
+<g transform="translate(0 0)">
+ <path d="M130 560Q145 475 220 475Q295 475 310 560V590H130Z" fill="#152a40" stroke="#f0c65b" stroke-width="3"/>
+ <circle cx="220" cy="463" r="34" fill="#c58b65"/>
+ <path d="M182 455Q185 410 225 414Q260 417 258 457Q235 435 182 455" fill="#171a20"/>
+ <path d="M445 560Q460 475 535 475Q610 475 625 560V590H445Z" fill="#1b4054" stroke="#f0c65b" stroke-width="3"/>
+ <circle cx="535" cy="463" r="34" fill="#e0b18a"/><path d="M499 455Q500 412 539 414Q574 417 573 455Q548 435 499 455" fill="#2a211b"/>
+ <path d="M755 560Q770 475 845 475Q920 475 935 560V590H755Z" fill="#34445b" stroke="#f0c65b" stroke-width="3"/>
+ <circle cx="845" cy="463" r="34" fill="#b97d5a"/><path d="M808 455Q812 410 850 414Q885 417 882 455Q856 435 808 455" fill="#171a20"/>
+ <path d="M1030 560Q1045 475 1120 475Q1195 475 1210 560V590H1030Z" fill="#1b344a" stroke="#f0c65b" stroke-width="3"/>
+ <circle cx="1120" cy="463" r="34" fill="#e2b18b"/><path d="M1083 455Q1087 410 1125 414Q1160 417 1157 455Q1131 435 1083 455" fill="#25201c"/>
+</g>
+<rect x="40" y="598" width="1120" height="35" rx="10" fill="#9e172d"/>
+<text x="600" y="624" fill="#fff" font-size="24" font-weight="900" text-anchor="middle" font-family="Arial,Tahoma,sans-serif">أين تجديد النخب؟ · من يفتح الطريق أمام الكفاءات الشابة؟</text>
+</svg>
