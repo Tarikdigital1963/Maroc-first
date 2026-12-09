@@ -69,6 +69,11 @@ footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);margin
 <section class="panel"><h2>📰 Dernières actualités internationales</h2><p id="feed-status" class="muted">Chargement des actualités et des archives…</p><div id="feed-list" class="feed-grid" aria-live="polite"></div>
 <p class="muted">Les titres et extraits sont issus des flux d’actualité. Les articles complets restent hébergés par leurs médias d’origine. Les archives sont conservées et consultables avec le bouton d’affichage des articles précédents.</p></section>
 <p class="muted">Maroc First présente des résumés originaux et attribue les sources. Les photographies fixes sont chargées depuis les sites des organismes et médias concernés ; leur disponibilité dépend de leurs serveurs et de leurs règles d’accès.</p>
+<section class="mf-feedback" data-mf-feedback data-mf-key="page:international" aria-label="Votre avis sur cette page">
+<h2>Votre avis sur cette page</h2><div class="mf-feedback-actions">
+<button type="button" data-mf-vote="like" aria-pressed="false">👍 J’aime <strong data-mf-count="like">0</strong></button>
+<button type="button" data-mf-vote="dislike" aria-pressed="false">👎 Je n’aime pas <strong data-mf-count="dislike">0</strong></button>
+</div><p data-mf-feedback-status aria-live="polite">Chargement…</p></section>
 </main>
 <footer><div class="wrap">© Maroc First · Rédaction E.T. · <a href="index.html">Retour à l’accueil</a></div></footer>
 <script src="actualites.js" data-section="international" defer></script>
@@ -76,4 +81,5 @@ footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);margin
 <script src="traduction.js" defer></script>
 
 <script src="promo-shopify.js" defer></script>
+<script src="feedback-local.js" defer></script>
 </body></html>
