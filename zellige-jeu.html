@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10151d">
+<meta name="description" content="Jeu interactif de découverte du zellige marocain sur Maroc First.">
+<title>Jeu du zellige marocain | Maroc First</title>
+<style>
+:root{color-scheme:dark;--bg:#10151d;--panel:#182230;--text:#f4f7fb;--muted:#c1ccda;--gold:#f0c65b;--line:#39485c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:18px/1.55 Arial,Helvetica,sans-serif}
+.wrap{width:min(900px,94%);margin:auto;padding:20px 0 36px}
+header{text-align:center;padding:20px 10px 16px;border-bottom:3px solid var(--gold);background:#080d13}
+h1{font-size:clamp(2rem,7vw,3.5rem);color:var(--gold);margin:0;line-height:1.2}
+.ar{font-size:clamp(1.8rem,6vw,3rem);font-weight:900;margin:4px 0;color:#fff}
+.subtitle{margin:0;color:var(--muted);font-weight:800;letter-spacing:.12em}
+.intro{text-align:center;color:var(--muted);max-width:680px;margin:16px auto 22px}
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:14px 0;font-weight:800}
+.count{color:var(--gold);font-variant-numeric:tabular-nums}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.card{appearance:none;border:2px solid var(--gold);border-radius:15px;padding:0;background:#17483d;color:inherit;overflow:hidden;min-width:0;aspect-ratio:3/4;display:flex;flex-direction:column;cursor:pointer;box-shadow:0 7px 18px #0006}
+.card:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.card:active{transform:scale(.985)}
+.back{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:repeating-linear-gradient(45deg,#17483d 0 12px,#205745 12px 24px)}
+.q{font:900 clamp(4rem,18vw,7rem)/1 Georgia,serif;color:var(--gold);text-shadow:0 4px #6d4822}
+.back small{font-size:.75rem;letter-spacing:.1em;font-weight:800}
+.front{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:13px;background:#f4ead2;color:#173b32;text-align:center}
+.front .symbol{font-size:2.4rem;color:#9b672a}
+.front h2{font-size:clamp(1rem,4vw,1.35rem);margin:0;line-height:1.25}
+.front p{font-size:clamp(.82rem,3vw,.98rem);margin:0;line-height:1.4}
+.card img{width:100%;height:100%;min-height:0;flex:1;object-fit:cover;display:block;background:#17483d}
+.label{padding:10px 6px;background:#0e3028;color:var(--gold);font-size:.82rem;font-weight:900;text-align:center;letter-spacing:.04em}
+.card[aria-pressed=true] .label{background:#d9c69e;color:#173b32}
+.actions{display:flex;justify-content:center;gap:10px;margin:20px 0}
+button.reset,.home{display:inline-block;border:2px solid var(--gold);border-radius:10px;background:var(--gold);color:#10151d;padding:12px 18px;font-size:1rem;font-weight:800;text-decoration:none;cursor:pointer}
+.home{background:transparent;color:var(--gold)}
+.note{text-align:center;color:var(--muted);font-size:.9rem}
+@media(min-width:650px){.grid{gap:18px}.card{aspect-ratio:4/5}.q{font-size:7rem}}
+@media(max-width:360px){.grid{gap:9px}.label{font-size:.72rem}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap" style="padding:10px 0">
+  <h1>MAROC FIRST</h1>
+  <p class="ar" lang="ar" dir="rtl">الزليج المغربي</p>
+  <p class="subtitle">JEU INTERACTIF · PATRIMOINE MAROCAIN</p>
+ </div>
+</header>
+<main class="wrap">
+ <p class="intro">Six cartes mystères vous attendent. Touchez une carte pour révéler une photographie ou une découverte sur l'art du zellige marocain. Touchez-la de nouveau pour la cacher.</p>
+ <div class="toolbar"><span>Cartes découvertes</span><span class="count" id="counter" aria-live="polite">0 / 6</span></div>
+ <section class="grid" id="game" aria-label="Jeu de six cartes de zellige"></section>
+ <div class="actions"><button class="reset" id="reset" type="button">↻ Recommencer</button></div>
+ <p class="note">Jeu de découverte · Maroc First 🇲🇦</p>
+ <p class="note"><a class="home" href="index.html">← Retour à l'accueil de Maroc First</a></p>
+</main>
+<script>
+const cards=[
+ {title:"Le zellige de Fès",text:"Un art ancestral : des pièces de terre cuite taillées et assemblées à la main.",photo:true},
+ {title:"Les étoiles",text:"Les étoiles et les polygones composent de nombreux motifs géométriques.",symbol:"✦"},
+ {title:"Les couleurs",text:"Le bleu, le vert, le blanc et les tons naturels donnent vie aux mosaïques.",symbol:"✺"},
+ {title:"Les artisans",text:"Les artisans façonnent, taillent et assemblent chaque pièce avec précision.",symbol:"✥"},
+ {title:"Les motifs",text:"Des formes géométriques répétées créent des compositions riches et harmonieuses.",symbol:"❖"},
+ {title:"Le patrimoine",text:"Le zellige est un savoir-faire emblématique de l'architecture et de l'art marocains.",symbol:"✧"}
+];
+const photo="https://cdn.audleytravel.com/1400/1001/60/1333250-traditional-mosaics-at-a-fountain-in-fez.jpg";
+const game=document.getElementById("game"),counter=document.getElementById("counter");
+const revealed=new Set();
+function render(){
+ game.replaceChildren();
+ cards.forEach((card,i)=>{
+  const open=revealed.has(i),button=document.createElement("button");
+  button.type="button";button.className="card";button.setAttribute("aria-pressed",String(open));
+  button.setAttribute("aria-label",open?"Cacher "+card.title:"Révéler la carte mystère "+(i+1));
+  if(!open){
+   const back=document.createElement("span");back.className="back";
+   back.innerHTML='<span class="q">?</span><small>CARTE MYSTÈRE</small>';
+   button.append(back);
+   const label=document.createElement("span");label.className="label";label.textContent=(i+1)+" · TOUCHER";button.append(label);
+  }else if(card.photo){
+   const img=document.createElement("img");img.src=photo;img.alt="Photographie d'une fontaine ornée de zellige traditionnel à Fès";img.loading="lazy";img.referrerPolicy="no-referrer";
+   img.onerror=()=>{img.alt="Photographie du zellige de Fès indisponible";img.style.display="none";const fallback=document.createElement("span");fallback.className="front";fallback.innerHTML="<h2>الزليج الفاسي</h2><p>Le zellige de Fès</p>";button.insertBefore(fallback,button.firstChild);};
+   button.append(img);
+   const label=document.createElement("span");label.className="label";label.textContent="1 · ZELLIGE DE FÈS";button.append(label);
+  }else{
+   const front=document.createElement("span");front.className="front";
+   const symbol=document.createElement("span");symbol.className="symbol";symbol.textContent=card.symbol;
+   const title=document.createElement("h2");title.textContent=card.title;
+   const desc=document.createElement("p");desc.textContent=card.text;
+   front.append(symbol,title,desc);button.append(front);
+   const label=document.createElement("span");label.className="label";label.textContent=(i+1)+" · DÉCOUVERTE";button.append(label);
+  }
+  button.addEventListener("click",()=>{if(revealed.has(i))revealed.delete(i);else revealed.add(i);render();});
+  game.append(button);
+ });
+ counter.textContent=revealed.size+" / 6";
+}
+document.getElementById("reset").addEventListener("click",()=>{revealed.clear();render();});
+render();
+</script>
+</body>
+</html>
