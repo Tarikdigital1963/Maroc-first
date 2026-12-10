@@ -24,24 +24,26 @@ main{padding:22px 0 38px}
 .block-intro{margin:4px 0 0;color:var(--muted);font-size:.94rem}
 .count{color:var(--gold);font-weight:900;font-variant-numeric:tabular-nums}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.card{appearance:none;min-width:0;aspect-ratio:3/4;padding:0;overflow:hidden;border:2px solid var(--gold);border-radius:14px;background:var(--green);color:inherit;display:flex;flex-direction:column;cursor:pointer;box-shadow:0 6px 16px #0006;transition:transform .15s ease}
-.card:active{transform:scale(.98)}
+.card{appearance:none;min-width:0;min-height:340px;padding:0;overflow:hidden;border:2px solid var(--gold);border-radius:14px;background:var(--green);color:inherit;display:flex;flex-direction:column;cursor:pointer;box-shadow:0 6px 16px #0006;transition:transform .15s ease}
+.card:active{transform:scale(.985)}
 .card:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:3px}
-.back{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:repeating-linear-gradient(45deg,#17483d 0 12px,#205745 12px 24px);padding:10px}
+.back{flex:1;min-height:270px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:repeating-linear-gradient(45deg,#17483d 0 12px,#205745 12px 24px);padding:10px}
 .back .ornament{font-size:clamp(2.8rem,12vw,5rem);color:var(--gold);text-shadow:0 3px #6d4822}
-.back small{font-weight:900;letter-spacing:.08em;font-size:.75rem;color:#fff;text-align:center}
-.front{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:12px;background:linear-gradient(150deg,#f5ecd9,#dfc99f);color:#173b32;text-align:center}
-.front .symbol{font-size:clamp(2.2rem,9vw,3.5rem);line-height:1.1}
-.front h3{font-size:clamp(.98rem,3.7vw,1.25rem);line-height:1.2;margin:0}
-.front p{font-size:clamp(.78rem,2.8vw,.92rem);line-height:1.35;margin:0}
+.back small{font-weight:900;letter-spacing:.08em;font-size:.85rem;color:#fff;text-align:center}
+.front{display:flex;flex-direction:column;align-items:stretch;gap:0;background:#f3ead8;color:#173b32;text-align:left;min-height:336px}
+.front .photo{display:block;width:100%;height:210px;object-fit:cover;object-position:center;background:#d7c6a5}
+.front-copy{display:flex;flex:1;flex-direction:column;gap:6px;padding:11px 12px 13px}
+.front h3{font-size:1.08rem;line-height:1.2;margin:0;color:#173b32}
+.front p{font-size:.88rem;line-height:1.35;margin:0;color:#29483e}
+.photo-credit{font-size:.7rem;color:#52645b;text-decoration:underline;margin-top:2px}
 .label{padding:9px 5px;background:#0e3028;color:var(--gold);font-size:.78rem;font-weight:900;text-align:center;letter-spacing:.035em}
 .card[aria-pressed=true] .label{background:#d9c69e;color:#173b32}
 .actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:22px 0}
 button.action,.home{display:inline-block;border:2px solid var(--gold);border-radius:10px;background:var(--gold);color:#10151d;padding:12px 18px;font-size:1rem;font-weight:800;text-decoration:none;cursor:pointer}
 .home{background:transparent;color:var(--gold)}
 .note{text-align:center;color:var(--muted);font-size:.9rem}
-@media(min-width:650px){.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.card{aspect-ratio:3/4}.front{padding:14px}}
-@media(max-width:360px){.grid{gap:8px}.label{font-size:.69rem}}
+@media(min-width:650px){.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.card{min-height:390px}.back{min-height:320px}.front{min-height:386px}.front .photo{height:245px}.front-copy{padding:12px}}
+@media(max-width:420px){.grid{gap:9px}.card{min-height:320px}.back{min-height:250px}.front{min-height:316px}.front .photo{height:190px}.front-copy{padding:9px}.front h3{font-size:.98rem}.front p{font-size:.8rem}.label{font-size:.69rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card{transition:none}}
 </style>
 </head>
@@ -61,40 +63,40 @@ button.action,.home{display:inline-block;border:2px solid var(--gold);border-rad
 <script>
 const collections = [
  {title:"Le caftan marocain",intro:"Étoffes, broderies et détails d'un vêtement de cérémonie.",cards:[
-  ["Le caftan traditionnel","👑","Vêtement raffiné porté lors de fêtes et de grandes occasions. Ses coupes et ornements varient selon les régions et les familles."],
-  ["La takchita","✨","Ensemble de cérémonie souvent composé de plusieurs pièces superposées, travaillé avec soin et porté avec une ceinture."],
-  ["La sfifa et les broderies","🧵","La sfifa, les passementeries et les broderies soulignent les lignes du vêtement et témoignent du savoir-faire des artisans."],
-  ["La mdamma","💛","Cette ceinture traditionnelle souligne la taille et complète la tenue. Elle peut être travaillée en métal, broderie ou ornements."]
+  ["Le caftan traditionnel","👑","Vêtement raffiné porté lors de fêtes et de grandes occasions. Ses coupes et ornements varient selon les régions et les familles.","Traditionnal Moroccan Caftans.jpg"],
+  ["La takchita","✨","Ensemble de cérémonie souvent composé de plusieurs pièces superposées, travaillé avec soin et porté avec une ceinture.","Moroccan Qaftan and Takchita.jpg"],
+  ["La sfifa et les broderies","🧵","La sfifa, les passementeries et les broderies soulignent les lignes du vêtement et témoignent du savoir-faire des artisans.","Caftans in the casbah of Tetouan (2).jpg"],
+  ["La mdamma","💛","Cette ceinture traditionnelle souligne la taille et complète la tenue. Elle peut être travaillée en métal, broderie ou ornements.","Caftan traditionnel.jpg"]
  ]},
  {title:"La poterie marocaine",intro:"Des ateliers et des objets façonnés à la main.",cards:[
-  ["La poterie de Safi","🏺","Safi est réputée pour ses ateliers de céramique et ses pièces décorées de couleurs et de motifs variés."],
-  ["La céramique de Fès","🔵","Les ateliers de Fès perpétuent des décors traditionnels, souvent reconnaissables à leurs motifs fins et à leurs couleurs."],
-  ["Le tajine en terre cuite","🍲","Le plat en terre cuite accompagne de nombreuses recettes marocaines. Sa forme permet une cuisson douce et à l'étouffée."],
-  ["Le tour du potier","👐","Le potier façonne l'argile, donne forme à la pièce, la laisse sécher puis la cuit avant sa décoration éventuelle."]
+  ["La poterie de Safi","🏺","Safi est réputée pour ses ateliers de céramique et ses pièces décorées de couleurs et de motifs variés.","Articles de poterie de la ville de Safi Maroc.JPG"],
+  ["La céramique de Fès","🔵","Les ateliers de Fès perpétuent des décors traditionnels, souvent reconnaissables à leurs motifs fins et à leurs couleurs.","Painting pottery in the city of Fez.jpg"],
+  ["Le tajine en terre cuite","🍲","Le plat en terre cuite accompagne de nombreuses recettes marocaines. Sa forme permet une cuisson douce et à l'étouffée.","Pottery artist making a tagine.jpg"],
+  ["Le tour du potier","👐","Le potier façonne l'argile, donne forme à la pièce, la laisse sécher puis la cuit avant sa décoration éventuelle.","Potier à son tour.JPG"]
  ]},
  {title:"Le zellige marocain",intro:"L'art géométrique de la terre cuite taillée et assemblée.",cards:[
-  ["Le zellige de Fès","🔷","Un savoir-faire emblématique : des carreaux émaillés sont taillés en petites pièces puis assemblés en compositions géométriques."],
-  ["Les étoiles et rosaces","✳️","Les motifs associent étoiles, polygones et formes répétées pour créer des compositions équilibrées et complexes."],
-  ["La taille des tesselles","🔨","L'artisan taille les carreaux à la main pour obtenir des formes précises qui s'emboîtent dans le motif."],
-  ["Fontaines et patios","⛲","Le zellige décore notamment les fontaines, patios, murs et édifices, où il dialogue avec l'eau et l'architecture."]
+  ["Le zellige de Fès","🔷","Un savoir-faire emblématique : des carreaux émaillés sont taillés en petites pièces puis assemblés en compositions géométriques.","Moroccan zellige in Fes.jpg"],
+  ["Les étoiles et rosaces","✳️","Les motifs associent étoiles, polygones et formes répétées pour créer des compositions équilibrées et complexes.","Zellij Fes 04.jpg"],
+  ["La taille des tesselles","🔨","L'artisan taille les carreaux à la main pour obtenir des formes précises qui s'emboîtent dans le motif.","Production of zellīj tiles in the city of Fez 02.jpg"],
+  ["Fontaines et patios","⛲","Le zellige décore notamment les fontaines, patios, murs et édifices, où il dialogue avec l'eau et l'architecture.","A large mosaic fountain being positioned.jpg"]
  ]},
  {title:"Les traditions marocaines",intro:"Des gestes, des cérémonies et des fêtes transmis entre générations.",cards:[
-  ["La cérémonie du thé","🫖","Le thé à la menthe est un moment d'accueil et de partage. Sa préparation et son service occupent une place importante dans l'hospitalité."],
-  ["Le henné","🌿","Le henné est utilisé lors de fêtes et de cérémonies. Les motifs et les pratiques peuvent varier selon les régions."],
-  ["La Tbourida","🐎","Cet art équestre collectif met en scène des groupes de cavaliers en tenue traditionnelle, dans une démonstration de coordination."],
-  ["Les moussems","🎉","Ces rassemblements peuvent associer célébrations, rencontres, marchés, musique et traditions locales."]
+  ["La cérémonie du thé","🫖","Le thé à la menthe est un moment d'accueil et de partage. Sa préparation et son service occupent une place importante dans l'hospitalité.","Moroccan Mint Tea.jpg"],
+  ["Le henné","🌿","Le henné est utilisé lors de fêtes et de cérémonies. Les motifs et les pratiques peuvent varier selon les régions.","Henna in Moroccan wedding.jpg"],
+  ["La Tbourida","🐎","Cet art équestre collectif met en scène des groupes de cavaliers en tenue traditionnelle, dans une démonstration de coordination.","20170415 173734 Fantasia Morocco.jpg"],
+  ["Les moussems","🎉","Ces rassemblements peuvent associer célébrations, rencontres, marchés, musique et traditions locales.","Camel celebration in Tan Tan MOUSSEM.jpg"]
  ]},
  {title:"Les vêtements traditionnels",intro:"Des tenues qui racontent la diversité des régions du Maroc.",cards:[
-  ["La djellaba","🧥","Vêtement ample porté au quotidien ou lors d'occasions particulières, décliné dans de nombreuses matières et finitions."],
-  ["La melhfa","🧣","Grand voile traditionnel porté notamment dans les régions sahariennes, avec des façons de draper et des couleurs variées."],
-  ["Les tenues amazighes","🪡","Les vêtements et parures amazighs présentent une grande diversité de formes, de tissus, de couleurs et d'ornements régionaux."],
-  ["Les babouches","👞","Chaussures traditionnelles en cuir, fabriquées dans différentes formes et couleurs par les artisans maroquiniers."]
+  ["La djellaba","🧥","Vêtement ample porté au quotidien ou lors d'occasions particulières, décliné dans de nombreuses matières et finitions.","Djellaba in daily life.jpg"],
+  ["La melhfa","🧣","Grand voile traditionnel porté notamment dans les régions sahariennes, avec des façons de draper et des couleurs variées.","Me wearing traditionnal Sahraoui's Melhaf.jpg"],
+  ["Les tenues amazighes","🪡","Les vêtements et parures amazighs présentent une grande diversité de formes, de tissus, de couleurs et d'ornements régionaux.","Berber clothing at the market.jpg"],
+  ["Les babouches","👞","Chaussures traditionnelles en cuir, fabriquées dans différentes formes et couleurs par les artisans maroquiniers.","Moroccan traditional babouches.jpg"]
  ]},
  {title:"L'artisanat marocain",intro:"La main de l'artisan transforme les matières en objets uniques.",cards:[
-  ["Les tapis marocains","🧶","Tissés dans différentes régions, les tapis présentent des motifs, des couleurs et des techniques propres aux traditions locales."],
-  ["La maroquinerie","👜","Le travail du cuir donne naissance à des sacs, babouches, poufs et autres objets, notamment dans les quartiers des tanneurs."],
-  ["Le travail du métal","🏮","Le cuivre et le laiton sont martelés, gravés ou ajourés pour créer plateaux, lanternes et objets décoratifs."],
-  ["Le bois sculpté","🪵","Les artisans sculptent et assemblent le bois pour décorer portes, plafonds, meubles et éléments d'architecture."]
+  ["Les tapis marocains","🧶","Tissés dans différentes régions, les tapis présentent des motifs, des couleurs et des techniques propres aux traditions locales.","Azetta 1- Hassan OUBRAHIME.jpg"],
+  ["La maroquinerie","👜","Le travail du cuir donne naissance à des sacs, babouches, poufs et autres objets, notamment dans les quartiers des tanneurs.","Leather tanning in Fez, Morocco.jpg"],
+  ["Le travail du métal","🏮","Le cuivre et le laiton sont martelés, gravés ou ajourés pour créer plateaux, lanternes et objets décoratifs.","Lampe de l'artisanat moroc.jpg"],
+  ["Le bois sculpté","🪵","Les artisans sculptent et assemblent le bois pour décorer portes, plafonds, meubles et éléments d'architecture.","Œuvre représentant l'artisanat du bois marocain..jpg"]
  ]}
 ];
 const root=document.getElementById("collections");
@@ -123,10 +125,14 @@ function render(){
     const label=document.createElement("span");label.className="label";label.textContent=(i+1)+" · TOUCHER POUR DÉCOUVRIR";button.append(label);
    }else{
     const front=document.createElement("span");front.className="front";
-    const symbol=document.createElement("span");symbol.className="symbol";symbol.textContent=card[1];
+    const img=document.createElement("img");img.className="photo";img.loading="lazy";img.alt=card[0]+" : photographie du patrimoine marocain";
+    img.src="https://commons.wikimedia.org/wiki/Special:FilePath/"+encodeURIComponent(card[3])+"?width=1200";
+    img.onerror=()=>{img.onerror=null;img.src="https://commons.wikimedia.org/wiki/Special:FilePath/"+encodeURIComponent(card[3])+"?width=800";};
+    const copy=document.createElement("span");copy.className="front-copy";
     const title=document.createElement("h3");title.textContent=card[0];
     const desc=document.createElement("p");desc.textContent=card[2];
-    front.append(symbol,title,desc);button.append(front);
+    const credit=document.createElement("a");credit.className="photo-credit";credit.href="https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search="+encodeURIComponent(card[3]);credit.target="_blank";credit.rel="noopener noreferrer";credit.textContent="Photo : Wikimedia Commons";
+    copy.append(title,desc,credit);front.append(img,copy);button.append(front);
     const label=document.createElement("span");label.className="label";label.textContent=(i+1)+" · DÉCOUVERTE";button.append(label);
    }
    button.addEventListener("click",()=>{if(opened.has(key))opened.delete(key);else opened.add(key);render();});
