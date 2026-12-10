@@ -42,7 +42,8 @@ main{padding:22px 0 38px}
 button.action,.home{display:inline-block;border:2px solid var(--gold);border-radius:10px;background:var(--gold);color:#10151d;padding:12px 18px;font-size:1rem;font-weight:800;text-decoration:none;cursor:pointer}
 .home{background:transparent;color:var(--gold)}
 .note{text-align:center;color:var(--muted);font-size:.9rem}
-@media(min-width:650px){.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.card{min-height:390px}.back{min-height:320px}.front{min-height:386px}.front .photo{height:245px}.front-copy{padding:12px}}
+@media(min-width:650px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.card{min-height:390px}.back{min-height:320px}.front{min-height:386px}.front .photo{height:245px}.front-copy{padding:12px}}
+@media(min-width:1000px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:420px){.grid{gap:9px}.card{min-height:320px}.back{min-height:250px}.front{min-height:316px}.front .photo{height:190px}.front-copy{padding:9px}.front h3{font-size:.98rem}.front p{font-size:.8rem}.label{font-size:.69rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card{transition:none}}
 </style>
@@ -96,7 +97,7 @@ const collections = [
   ["Les tapis marocains","🧶","Tissés dans différentes régions, les tapis présentent des motifs, des couleurs et des techniques propres aux traditions locales.","Azetta 1- Hassan OUBRAHIME.jpg"],
   ["La maroquinerie","👜","Le travail du cuir donne naissance à des sacs, babouches, poufs et autres objets, notamment dans les quartiers des tanneurs.","Leather tanning in Fez, Morocco.jpg"],
   ["Le travail du métal","🏮","Le cuivre et le laiton sont martelés, gravés ou ajourés pour créer plateaux, lanternes et objets décoratifs.","Lampe de l'artisanat moroc.jpg"],
-  ["Le bois sculpté","🪵","Les artisans sculptent et assemblent le bois pour décorer portes, plafonds, meubles et éléments d'architecture.","Œuvre représentant l'artisanat du bois marocain..jpg"]
+  ["Le bois sculpté","🪵","Les artisans sculptent et assemblent le bois pour décorer portes, plafonds, meubles et éléments d'architecture.","Moroccan crafts.jpg"]
  ]}
 ];
 const root=document.getElementById("collections");
@@ -131,7 +132,7 @@ function render(){
     const copy=document.createElement("span");copy.className="front-copy";
     const title=document.createElement("h3");title.textContent=card[0];
     const desc=document.createElement("p");desc.textContent=card[2];
-    const credit=document.createElement("a");credit.className="photo-credit";credit.href="https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search="+encodeURIComponent(card[3]);credit.target="_blank";credit.rel="noopener noreferrer";credit.textContent="Photo : Wikimedia Commons";
+    const credit=document.createElement("a");credit.className="photo-credit";credit.href="https://commons.wikimedia.org/wiki/File:"+encodeURIComponent(card[3]);credit.target="_blank";credit.rel="noopener noreferrer";credit.textContent="Photo : Wikimedia Commons";
     copy.append(title,desc,credit);front.append(img,copy);button.append(front);
     const label=document.createElement("span");label.className="label";label.textContent=(i+1)+" · DÉCOUVERTE";button.append(label);
    }
