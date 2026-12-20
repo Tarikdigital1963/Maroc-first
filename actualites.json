@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19T22:55:19.471756+00:00",
+  "updatedAt": "2026-12-20T01:46:49.185180+00:00",
   "sections": {
     "maroc": [
       {
@@ -8569,6 +8569,14 @@
         "image": ""
       },
       {
+        "title": "Postulez au stage des Nations Unies de l'ONU-Habitat / licence , master, doctorat - 17 Décembre 2026 - YOP L-FRII",
+        "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPWVVDREh0X1YyMDdpOUFwakMzWFlQczBZZVFKamZRb2ZvN0dlRVRNblVjZ0xZYkotZWJCRW1GSHZxZEFjTHNNTzEzVm1pQzVmZnVoTnhkeGhUSVVJdjhyb3RCOXZ4QUFuRXI3VDRiQjlTTkV0Rk5IdlNtMmhUNjhEMERvWmxKZEdFQUZoMDZCTmNON3JzQXlBVllET1hsendyRTZvQ21iQ0hlZVR6TU1td2tVaXpKN2c?oc=5",
+        "published": "2026-12-17T20:00:46+00:00",
+        "source": "YOP L-FRII",
+        "summary": "Postulez au stage des Nations Unies de l'ONU-Habitat / licence , master, doctorat - 17 Décembre 2026 &nbsp;&nbsp; YOP L-FRII",
+        "image": ""
+      },
+      {
         "title": "L'ANAPEC embauche 1615 opérateurs de production pour l'automobile et l'industrie dans 7 villes - Dreamjob.ma",
         "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQY2lhMzFiYm01RzlJMVhGa1hnUjZlSDdmNFFZVzJ4b1JFSk9qNVVNNFhMcTZERmNFaVdqRFFVeDFkdnJmclRqQ01GSVF5WTVVUlpiWTNyR3JYd194dExfOHhGYlVJMlotSng3MUN6NEtBbDZoTS1GbllvMG1WaTVqVWpDOUhXdjR4WjJRNl9heG5EMkgwYmlLbkE0OGhYZ3gwQVdnb21rU1dVYXV1dHpiNUE5djRjVm5SREptbTMtR2o?oc=5",
         "published": "2026-12-17T19:05:44+00:00",
@@ -14995,5 +15003,8 @@
     ]
   },
   "note": "Titres et résumés issus de flux RSS publics; les articles complets restent chez leurs éditeurs.",
-  "errors": []
+  "errors": [
+    "sport: HTTP Error 429: Too Many Requests",
+    "emploi: HTTP Error 429: Too Many Requests"
+  ]
 }
