@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30T22:43:51.896655+00:00",
+  "updatedAt": "2026-12-31T03:34:22.324503+00:00",
   "sections": {
     "maroc": [
       {
@@ -120,6 +120,14 @@
         "published": "2026-12-29T22:00:00+00:00",
         "source": "H-NEWS",
         "summary": "Fouzi Lekjaa prend la présidence du conseil de Maroc Telecom &nbsp;&nbsp; H-NEWS",
+        "image": ""
+      },
+      {
+        "title": "أخبار المغرب العاجلة - https://inews.ma/",
+        "url": "https://news.google.com/rss/articles/CBMiQ0FVX3lxTE5IbzJJUEQ4WmR5akl5eU5QQWxBcE5wdE5QcExLX3R3emRCT3VuTUFfQ1pnQmkwQUN2WFJhTEdVeG5xR1U?oc=5",
+        "published": "2026-12-29T19:08:01+00:00",
+        "source": "https://inews.ma/",
+        "summary": "أخبار المغرب العاجلة &nbsp;&nbsp; https://inews.ma/",
         "image": ""
       },
       {
@@ -10616,6 +10624,30 @@
       }
     ],
     "emploi": [
+      {
+        "title": "مباريات توظيف 163 منصبا بأطلس مولتي سيرفيس 2027 - Estifada.net",
+        "url": "https://news.google.com/rss/articles/CBMiwgJBVV95cUxPZFRnRUdDZ3BSaVVQVS1EdGQ5UmZnakJOeHBHcGtYTHZLbjFLV2p6NVpVYkJ4LVRGdjlNcklra2tPTWJKdGNGUlAxUUJ0WFVfOGJjeHpyOFlxZC1TU19pWElYenl1eVM4eFJBT3RtTjdKalRZMHBPR3MzQTF4TFU3QlRSdzRQSllvYTh4SGJWZ2NvSEpXaWNING5MS3JMRTF6OXpTWmlXdVV5LU1nQWo1NXh3aUdoak5NM3RlalUwdmF0RW0wTXBXdzA3LUp2X3lQcS1UQ3FxcUdKNHFnbnFvS2hiUGpvbUpxYWRiMXVtSEVNMkY1ck95eUF2eV9iQWR3dXdRWktCTDFMOVp4anpSR203eDlyRUxPSjZyTWFRWC0yMHJpSDkyVjUtV2RqU29NbjVhNzNyU19TcVNVQUFRbE53?oc=5",
+        "published": "2026-12-31T00:59:21+00:00",
+        "source": "Estifada.net",
+        "summary": "مباريات توظيف 163 منصبا بأطلس مولتي سيرفيس 2027 &nbsp;&nbsp; Estifada.net",
+        "image": ""
+      },
+      {
+        "title": "مباريات التوظيف بالمكتب الوطني للتكوين المهني وإنعاش الشغل 2027 - alwadifa-club.com",
+        "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOMkJ5QU5WUm5LZ3cydy1YSFZiemNCWlVsbFNGR2FUME1idE1lSzZWN3VCRFFpaEQ0VENHN01xVW5mbVVqaWdWNlRHc2dKWHhFNjIxNTQ2YUtGZW1nVTBNNl9IdXdnZFY1aFVRTks5Z1B0N0tmYmUtNkdqMVNmR3I2YUN4S2FudW9waXY0S1VnN1FmX1hKZHdac0xIcDE5b1JBUGhaemVzWQ?oc=5",
+        "published": "2026-12-30T23:30:32+00:00",
+        "source": "alwadifa-club.com",
+        "summary": "مباريات التوظيف بالمكتب الوطني للتكوين المهني وإنعاش الشغل 2027 &nbsp;&nbsp; alwadifa-club.com",
+        "image": ""
+      },
+      {
+        "title": "توظيف جامعة الأخوين بإفران 2027: منصبان - alwadifa-club.com",
+        "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxONHFVbjZBNkd0NC1GdG1ZUzNPOUZDM3dmUTFNaUlwT3YwVklkRk5IenI4MVFtSm85QTd5eDVQOXRBNDFLV1lzOHRubmtlWUZkN0FYTWVLeE9GdnZfR1J4UU5wc3REWGp0WTJISTRNWmt5MVJRMmVXU1UxbUlkbnBKTkZmTFJ4d3Z6ZTVwWDAtSVU?oc=5",
+        "published": "2026-12-30T23:24:56+00:00",
+        "source": "alwadifa-club.com",
+        "summary": "توظيف جامعة الأخوين بإفران 2027: منصبان &nbsp;&nbsp; alwadifa-club.com",
+        "image": ""
+      },
       {
         "title": "مباريات توظيف 163 منصبا بأطلس مولتي سيرفيس 2027 - alwadifa-club.com",
         "url": "https://news.google.com/rss/articles/CBMivwJBVV95cUxPaE5UakxmWVZKckpOVXE1cUcyRnhwNHJiWXVwMHo5ZjlPbVBlVEJqMHRUZ1l5aEMtSXVvODlmMkpmZDZLSHdfcy1RbGQxUUlqeGV5NFVOUnFvQThOaDhXcERkcWNHSDNYVGJ4Ymh4UGtLZFNnWWlWa1NSbTBRajJmVnBhb1llTHZzSl9acDZFV1d2RUtTdGlRLW5FcldtM1NGVzRaRWlLN0xDdzAzRVBkcWlhOW9XVlpWbkNsTFRaY2stZ2VPU1M5a2dJUEJORmdQeTVFZ003ckl6anRvWHdpeS1sbHF4Ri1ndVExWlF3M2o3Z1p5VFNBZlFGcFBPSUdWUjBWZ1FpNUpkQ0QyRGFEUUlnSzY5Nm5RV2p2SUhoYlVnT2F2bHlCeGE0ZFVQdzlfeXJuNnhOdFhBaWpvRGQ0?oc=5",
